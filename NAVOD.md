@@ -1,0 +1,33 @@
+# Toulání: jak dostat aplikaci do iPhonu
+
+## 1. Zveřejnění zdarma na GitHub Pages (jednou, asi 10 minut)
+1. Založ si účet na https://github.com (zdarma).
+2. Vpravo nahoře **+ → New repository**. Název třeba `toulani`, nastav **Public** a klikni na **Create repository**.
+3. Klikni na **uploading an existing file** a přetáhni sem všechny soubory z této složky:
+   `index.html`, `manifest.webmanifest`, `sw.js`, `icon-180.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`.
+   Potvrď tlačítkem **Commit changes**.
+4. **Settings → Pages**: v části *Branch* vyber `main`, složku `/ (root)` a klikni na **Save**.
+5. Za 1–2 minuty bude aplikace na adrese `https://TVOJE-JMENO.github.io/toulani/`.
+
+## 2. Instalace do iPhonu
+1. Otevři adresu v **Safari** (ne v Chromu).
+2. Klepni na **Sdílet → Přidat na plochu**. Na ploše se objeví ikona Toulání s horou.
+3. Aplikace pak funguje i **bez signálu**. Internet potřebuje jen počasí, hledání míst a AI.
+
+## 3. Data a zálohy
+- Data jsou uložená **jen v telefonu**, v aplikaci Toulání.
+- **Nastavení → Zálohovat na Google Disk** otevře sdílení. Vyber v něm *Uložit do Souborů → Google Drive* nebo aplikaci Disk.
+- Obnovení: **Nastavení → Načíst soubor** a vyber zálohu. Výlety se sloučí, nic se nesmaže.
+- Pokud aplikaci smažeš z plochy, smažou se i data. Předtím si udělej zálohu.
+
+## 4. AI pomocník zdarma (tipy na okolí, hledání míst)
+V **Nastavení → AI pomocník** si vyber jednu možnost:
+- **Zkopírovat dotaz**: aplikace připraví dotaz, ty ho vložíš do **PocketPal** (lokální AI v iPhonu) nebo do Gemini a odpověď vložíš zpět. Nemusíš nic nastavovat.
+- **Gemini**: bezplatný klíč získáš na https://aistudio.google.com/apikey (přihlásíš se Google účtem, platební karta není potřeba). Klíč zůstává jen v telefonu a do záloh se neukládá. Model `gemini-flash-latest` jde vždy na nejnovější rychlý model. Bezplatná verze má denní limit dotazů.
+- **Lokální AI**: Ollama nebo LM Studio na počítači. Ze stránky na https jde použít jen adresa `http://localhost:...`, tedy když Toulání otevřeš přímo na tom počítači. V Ollamě nastav proměnnou prostředí `OLLAMA_ORIGINS=*`.
+
+## 5. Aktualizace
+Upravený `index.html` nahraj na GitHub stejně jako v kroku 3. Pokud sw.js měníš, zvyš v něm číslo verze (`toulani-v2` na `toulani-v3`). Telefon si novou verzi stáhne při dalším spuštění s internetem.
+
+## Co funguje jen v nainstalované aplikaci (ne v náhledu na claude.ai)
+Stahování počasí, hledání souřadnic, poloha GPS, Gemini a lokální AI. Náhled na claude.ai tyto přístupy blokuje.
