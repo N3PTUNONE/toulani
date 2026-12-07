@@ -9,10 +9,19 @@
 4. **Settings → Pages**: v části *Branch* vyber `main`, složku `/ (root)` a klikni na **Save**.
 5. Za 1–2 minuty bude aplikace na adrese `https://TVOJE-JMENO.github.io/toulani/`.
 
-## 2. Instalace do iPhonu
-1. Otevři adresu v **Safari** (ne v Chromu).
-2. Klepni na **Sdílet → Přidat na plochu**. Na ploše se objeví ikona Toulání s horou.
-3. Aplikace pak funguje i **bez signálu**. Internet potřebuje jen počasí, hledání míst a AI.
+## 2. Instalace do telefonu
+Adresa: https://n3ptunone.github.io/toulani/
+
+**iPhone:** otevři adresu v **Safari** (ne v Chromu), klepni na **Sdílet → Přidat na plochu**.
+
+**Android:** otevři adresu v **Chromu**, klepni na **⋮ → Instalovat aplikaci** (nebo **Přidat na plochu**).
+
+Aplikace pak funguje i **bez signálu**. Internet potřebuje jen počasí, hledání míst a AI.
+
+## Sdílení (ikona sdílení vpravo nahoře)
+- **QR kód a odkaz** na aplikaci pro parťáky. Každý má v aplikaci jen svoje data.
+- **Poslat výlet** souborem (WhatsApp, e-mail…). Parťák ho načte přes Nastavení → Načíst soubor.
+- **Android:** z Garmin Connect, Stravy, Mapy.cz nebo Správce souborů jde soubor GPX/FIT/TCX nebo výlet poslat přes **Sdílet → Toulání**. iPhone tohle webovým aplikacím nedovoluje, soubor tam nahraj v Deníku nebo v Nastavení.
 
 ## 3. Data a zálohy
 - Data jsou uložená **jen v telefonu**, v aplikaci Toulání.

@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Toulání</title>
 <meta name="claude:search" content="Toulání je mobilní parťák na výlety autem do hor: termín, itinerář po dnech s mapou, počasí, balení podle šablon, útraty s vyrovnáním mezi parťáky, záložka Auto s tankováním a dálničními známkami, deník na cestě a sekce Nouze s první pomocí. Tmavě modrá hlavička s horami a červenobílou turistickou značkou.">
 <meta name="theme-color" content="#1b3644">
@@ -202,17 +202,13 @@ P.ai=P.ai||{prov:'copy',gkey:'',gmodel:'gemini-flash-latest',lurl:'http://localh
 function saveP(){try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}}
 if(P.hc)document.documentElement.dataset.hc='1';
 
-function newTrip(name,place){const t=new Date(),f=new Date(t);f.setDate(t.getDate()+((5-t.getDay()+7)%7||7));const to=new Date(f);to.setDate(f.getDate()+2);
- return {id:uid(),name,place,country:'CZ',from:ds(f),to:ds(to),people:2,car:'fabia',km:'',cons:5.7,fuel:'',days:{},conds:{},items:[],costs:[],notes:'',ice:'',iceTel:'',route:'',status:'plan',crew:[],diary:[],recs:[],chk:{}}}
-function defState(){const t=newTrip('Krkonoše na víkend','Pec pod Sněžkou');t.sample=true;t.km=320;t.conds={hut:true};
- t.items=[['Pohorky','Obuv',1],['Pláštěnka','Oblečení',1],['Čelovka','Elektronika',1],['Ponožky','Oblečení',3]].map(([n,c,q])=>({id:uid(),name:n,cat:c,qty:q,packed:false}));
- t.costs=[{id:uid(),cat:'Ubytování',name:'Chata, 2 noci',amount:2400,cur:'CZK',payer:''},{id:uid(),cat:'Parkování',name:'Pec, 3 dny',amount:450,cur:'CZK',payer:''}];
- const sp=span(t).days,S_=(n,la,lo,km)=>({id:uid(),name:n,lat:la,lon:lo,km:km||''});
- t.days[sp[0]]={plan:'Ráno odjezd, odpoledne procházka kolem Pece',mode:'car',stops:[S_('Praha',50.0755,14.4378),S_('Pec pod Sněžkou',50.6919,15.7334,160)]};
- t.days[sp[1]]={plan:'Výstup na Sněžku, oběd na Luční boudě',mode:'walk',stops:[S_('Pec pod Sněžkou',50.6919,15.7334),S_('Sněžka',50.7360,15.7398),S_('Luční bouda',50.7347,15.6958),S_('Pec pod Sněžkou',50.6919,15.7334)]};
- t.days[sp[2]]={plan:'Dopoledne odpočinek, cesta domů',mode:'car',stops:[S_('Pec pod Sněžkou',50.6919,15.7334),S_('Praha',50.0755,14.4378,160)]};
+function newTrip(name,place){
+ return {id:uid(),name,place,country:'CZ',from:'',to:'',people:1,car:'fabia',km:'',cons:5.7,fuel:'',days:{},conds:{},items:[],costs:[],notes:'',ice:'',iceTel:'',route:'',status:'plan',crew:[],diary:[],recs:[],chk:{}}}
+function defState(){const t=newTrip('Nový výlet','');
  return {v:2,updated:0,cats:CATS.slice(),trips:[t],cur:t.id,me:'',tpl:[],vig:[],rates:{...RATES0}}}
-function migrate(s){s.v=2;s.tpl=s.tpl||[];s.vig=s.vig||[];s.rates={...RATES0,...(s.rates||{})};s.me=s.me||'';s.cats=s.cats||CATS.slice();
+function migrate(s){s.v=2;
+ // dřívější ukázkový výlet (Krkonoše), pokud ho nikdo neupravil, pryč
+ if(s.trips&&s.trips.some(t=>t.sample)){s.trips=s.trips.filter(t=>!t.sample);if(!s.trips.length){const n=newTrip('Nový výlet','');s.trips=[n];s.cur=n.id}else if(!s.trips.some(t=>t.id===s.cur))s.cur=s.trips[0].id}s.tpl=s.tpl||[];s.vig=s.vig||[];s.rates={...RATES0,...(s.rates||{})};s.me=s.me||'';s.cats=s.cats||CATS.slice();
  (s.trips||[]).forEach(t=>{t.status=t.status||'plan';t.crew=t.crew||[];t.diary=t.diary||[];t.recs=t.recs||[];t.chk=t.chk||{};t.iceTel=t.iceTel||'';t.days=t.days||{};t.items=t.items||[];t.conds=t.conds||{};
   t.costs=(t.costs||[]).map(c=>({cur:'CZK',payer:'',...c}))});return s}
 let S=null;try{S=JSON.parse(document.getElementById('st').textContent)}catch(e){}
@@ -234,6 +230,10 @@ async function publish(){if(!ART||!dirty||saving)return;saving=true;paintSave();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')publish()});
 (async()=>{try{if(window.claude&&claude.use){[ART,DL,SAMPLE]=await Promise.all([claude.use('artifact'),claude.use('downloads'),claude.use('sample')]);paintSave()}}catch(e){}})();
 const IN_CLAUDE=!!(window.claude&&window.claude.use);
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const APPURL=location.protocol==='https:'&&!IN_CLAUDE?location.origin+location.pathname.replace(/index\.html$/,''):'https://n3ptunone.github.io/toulani/';
+let INSTALL=null,QR='';
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;if(tab()==='sdilet')render()});
 if(!IN_CLAUDE&&'serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
 /* ================= derived ================= */
@@ -259,7 +259,7 @@ function carKm(t){const sp=span(t);return sp?sp.days.reduce((a,d)=>a+((t.days[d]
 function fuelEst(t){return num(t.km)*num(t.cons)/100*num(t.fuel)}
 const fuels=t=>t.costs.filter(c=>c.cat==='Palivo');
 const crew=t=>{const c=(t.crew||[]).filter(Boolean);return c.length?c:[S.me||'Já']};
-function tab(){const h=location.hash.slice(1);return ['vylet','baleni','auto','utraty','denik','nouze','nastaveni','archiv'].includes(h)?h:'vylet'}
+function tab(){const h=location.hash.slice(1);return ['vylet','baleni','auto','utraty','denik','nouze','nastaveni','archiv','sdilet'].includes(h)?h:'vylet'}
 
 /* slunce: východ a západ (NOAA, přesnost ~1 min) */
 function sunTimes(dstr,lat,lon){const d=pd(dstr);if(!d)return null;const r=Math.PI/180;
@@ -337,8 +337,11 @@ function drawProfiles(){document.querySelectorAll('[data-prof]').forEach(box=>{c
 /* ================= files: export / import ================= */
 async function saveFile(name,text,mime,share){
  if(DL){try{await DL.save({filename:name,data:text});return true}catch(e){if(e&&e.code)toast('Soubor se neuložil.');return false}}
- if(share&&navigator.canShare){try{const f=new File([text],name,{type:mime});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return true}}catch(e){if(e&&e.name==='AbortError')return false}}
- try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);return true}catch(e){toast('Soubor nejde uložit.');return false}}
+ // iPhone: stahování v aplikaci z plochy je nespolehlivé, proto vždy sdílení. Android (Chrome) nesdílí .json, proto záložně .txt (import ho přečte).
+ if((share||IOS)&&navigator.canShare){const tries=[[name,mime]];if(/\.json$/.test(name))tries.push([name.replace(/\.json$/,'.txt'),'text/plain']);
+  for(const [n,m] of tries){try{const f=new File([text],n,{type:m});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:n});return true}}catch(e){if(e&&e.name==='AbortError')return false;break}}}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);if(share)toast('Soubor je ve Stažených. Odtud ho pošleš dál.');return true}catch(e){toast('Soubor nejde uložit.');return false}}
+async function shareText(title,text,url){if(navigator.share&&!IN_CLAUDE){try{await navigator.share(url?{title,text,url}:{title,text});return}catch(e){if(e&&e.name==='AbortError')return}}copyText(url?`${text} ${url}`:text)}
 const fname=s=>(s||'vylet').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase();
 function backup(share){return saveFile(`toulani-zaloha-${today()}.json`,JSON.stringify({toulani:2,data:S}),'application/json',share)}
 function importData(o){if(!o||!o.toulani)throw new Error('Tohle není záloha Toulání');
@@ -385,7 +388,7 @@ async function geocodeAll(t,btn){const m=$('#geom'),sp=span(t),miss=[];if(sp)sp.
  if(!net){try{const p=`Vrať zeměpisné souřadnice (WGS84, desetinné stupně) pro tato místa. Kontext: výlet do oblasti "${t.place||''}", země ${CN[t.country]||''}. Místa: ${JSON.stringify(miss.map(s=>s.name))}.\nOdpověz pouze JSON polem objektů {"name": přesně jako v zadání, "lat": číslo, "lon": číslo}. Pokud místo neznáš jistě, dej null.`;
   const r=jparse(await ai(p,{json:true}));(Array.isArray(r)?r:[]).forEach(o=>{if(o&&typeof o.lat==='number'&&typeof o.lon==='number')miss.filter(s=>s.name===o.name&&!hasC(s)).forEach(s=>{s.lat=o.lat;s.lon=o.lon;n++})})}catch(e){PASTE=null;touch();render();const mm=$('#geom');if(mm)mm.textContent=e.msg||'Souřadnice se nepodařilo najít.';return}}
  touch();render();const mm=$('#geom');if(mm)mm.textContent=`Doplněno ${n} z ${miss.length}. U důležitých míst souřadnice zkontroluj.`}
-async function weather(t,btn){const sp=span(t),m=$('#wxm');if(!sp)return;btn.disabled=true;btn.textContent='Načítám…';let ok=0,err='';
+async function weather(t,btn){const sp=span(t),m=$('#wxm');if(!sp){if(m)m.textContent='Nejdřív vyplň datum odjezdu a návratu.';return}btn.disabled=true;btn.textContent='Načítám…';let ok=0,err='';
  try{if(!hasC(t)&&t.place){const c=await geo(t.place,t.country);if(c){t.lat=c.lat;t.lon=c.lon}}}catch(e){}
  for(const d of sp.days){const p=dayPos(t,d);if(!p){err='Chybí souřadnice. Klepni na „Doplnit souřadnice“.';continue}
   try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_gusts_10m_max&timezone=auto&start_date=${d}&end_date=${d}`);
@@ -437,7 +440,7 @@ function hero(t){const sp=span(t),act=S.trips.filter(x=>x.status!=='done'||x.id=
  const st=t.status==='active'?'<span class="badge act">Na cestě</span>':t.status==='done'?'<span class="badge">V archivu</span>':'<span class="badge">Příprava</span>';
  const vw=S.vig.filter(v=>{const n=daysTo(v.to);return n>=-1&&n<=3});
  return `<header class="hero"><svg class="mt" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160V96l40-30 34 22 52-54 40 36 30-20 56 46 40-30 46 34 62-44v104z" fill="#264b5c"/><path d="M0 160v-34l60-26 50 30 70-46 60 40 50-22 54 30 56-20v48z" fill="#2f5a6c"/><path d="M0 160v-16l80-14 90 10 110-22 120 20v22z" fill="#38697c"/></svg>
- <div class="wrap"><div class="row"><a class="logo" href="#vylet">${LOGO}Toulání</a><span class="sp"></span><button id="saveb" class="save" hidden>Uložit</button><button class="hb" data-act="hc" aria-label="Vysoký kontrast na slunce" title="Vysoký kontrast">${P.hc?'◐':'☀'}</button><a class="hb lk" style="border-radius:8px;color:#fff;background:rgba(255,255,255,.12)" href="#nastaveni" aria-label="Nastavení">⚙</a></div>
+ <div class="wrap"><div class="row"><a class="logo" href="#vylet">${LOGO}Toulání</a><span class="sp"></span><button id="saveb" class="save" hidden>Uložit</button><button class="hb" data-act="hc" aria-label="Vysoký kontrast na slunce" title="Vysoký kontrast">${P.hc?'◐':'☀'}</button><a class="hb lk" style="border-radius:8px;color:#fff;background:rgba(255,255,255,.12);margin-right:6px" href="#sdilet" aria-label="Sdílet" title="Sdílet"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" stroke="currentColor" stroke-width="2"/></svg></a><a class="hb lk" style="border-radius:8px;color:#fff;background:rgba(255,255,255,.12)" href="#nastaveni" aria-label="Nastavení">⚙</a></div>
  <div class="row"><select id="tripsel" aria-label="Výlet">${opts}</select></div>
  <div><h1>${esc(t.name||'Nový výlet')} ${st}</h1><div style="opacity:.85">${esc(t.place||'Kam se jede?')}${t.from?` · ${dl(t.from)} – ${dl(t.to)}`:''}</div>
  ${vw.map(v=>`<div class="badge act" style="margin-top:6px">Známka ${esc(CN[v.country]||v.country)} ${daysTo(v.to)<0?'už neplatí':daysTo(v.to)===0?'končí dnes':'končí '+dfull(v.to)}</div>`).join(' ')}</div>
@@ -450,7 +453,7 @@ const countrySel=(attr,sel,keys)=>`<select ${attr}>${(keys||Object.keys(CN)).map
 function vVylet(t){const sp=span(t),q=encodeURIComponent(t.place||'');
  const winter=sp&&sp.days.some(d=>{const m=pd(d).getMonth();return m>=10||m<=4})||conds(t).snow;const av=AVAL[t.country];
  const days=sp?sp.days.map((d,i)=>{const w=t.days[d]||{},c=DC[i%DC.length],st=w.stops||[],km=dayKm(w),mu=mRoute(st,w.mode),pos=dayPos(t,d),sun=pos&&sunTimes(d,pos.lat,pos.lon),wr=warnings(w),g=w.gpx;
-  const stops=st.map((s,j)=>`<div class="stop"><span class="n">${j+1}</span><input data-day="${d}" data-stop="${s.id}" data-sk="name" value="${esc(s.name)}" aria-label="Místo"><input type="number" inputmode="decimal" class="num" data-day="${d}" data-stop="${s.id}" data-sk="km" value="${esc(s.km)}" placeholder="${j?'km':'start'}" ${j?'':'disabled'} aria-label="Km od předchozí zastávky"><button class="x" data-act="delstop" data-day="${d}" data-id="${s.id}" aria-label="Smazat">×</button><span></span><input class="co" data-day="${d}" data-stop="${s.id}" data-sk="co" value="${hasC(s)?s.lat.toFixed(5)+', '+s.lon.toFixed(5):''}" placeholder="Souřadnice, např. 50.7360, 15.7398">${hasC(s)?`<a class="mut" href="${mPoint(s.lat,s.lon)}" target="_blank" rel="noopener" style="font-size:13px">Mapy.cz</a>`:''}</div>`).join('');
+  const stops=st.map((s,j)=>`<div class="stop"><span class="n">${j+1}</span><input data-day="${d}" data-stop="${s.id}" data-sk="name" value="${esc(s.name)}" aria-label="Místo"><input type="text" inputmode="decimal" class="num" data-day="${d}" data-stop="${s.id}" data-sk="km" value="${esc(s.km)}" placeholder="${j?'km':'start'}" ${j?'':'disabled'} aria-label="Km od předchozí zastávky"><button class="x" data-act="delstop" data-day="${d}" data-id="${s.id}" aria-label="Smazat">×</button><span></span><input class="co" data-day="${d}" data-stop="${s.id}" data-sk="co" value="${hasC(s)?s.lat.toFixed(5)+', '+s.lon.toFixed(5):''}" placeholder="Souřadnice, např. 50.7360, 15.7398">${hasC(s)?`<a class="mut" href="${mPoint(s.lat,s.lon)}" target="_blank" rel="noopener" style="font-size:13px">Mapy.cz</a>`:''}</div>`).join('');
   return `<div class="card day" style="--dc:${c}"><div class="row"><span class="dt" style="color:${c}">Den ${i+1} · ${dl(d)}</span>${i<sp.nights?'<span class="mut">+ noc</span>':''}<span class="sp"></span>${km.km>0?`<b class="num">${km.approx?'≈ ':''}${km1(km.km)} km</b>`:''}</div>
   ${sun?`<div class="sun"><span>☀ východ <b>${hm(sun.rise)}</b></span><span>západ <b>${hm(sun.set)}</b></span><span class="mut">světla ${Math.floor((sun.set-sun.rise)/36e5)} h ${pad(Math.round((sun.set-sun.rise)/6e4)%60)} min</span></div>`:''}
   ${wr.map(([k,m])=>`<div class="alert ${k}">⚠ ${esc(m)}</div>`).join('')}
@@ -459,12 +462,12 @@ function vVylet(t){const sp=span(t),q=encodeURIComponent(t.place||'');
   <form class="row addstop" data-day="${d}"><input name="s" placeholder="${st.length?'Další zastávka':'Odkud vyrážíte'}" style="flex:1 1 160px"><button>Přidat</button></form>
   ${g?`<div class="card" style="background:var(--bg);margin:10px 0 0"><div class="row"><b>${esc(g.name||'Trasa z GPX')}</b><span class="sp"></span><button class="x" data-act="delgpx" data-day="${d}" aria-label="Odebrat trasu">×</button></div>
    <div class="stat"><div><b>${km1(g.dist)} km</b>délka</div><div><b>↑ ${g.up} m</b>stoupání</div><div><b>↓ ${g.down} m</b>klesání</div><div><b>${hh(hikeH(g))}</b>${w.mode==='walk'?'odhad chůze':'pěšky by trvalo'}</div>${g.maxE!=null?`<div><b>${g.maxE} m</b>nejvýš</div>`:''}</div>${profile(g.pts).replace('data-prof="1"',`data-prof="1" data-pday="${d}"`)}</div>`:''}
-  <div class="row" style="margin-top:10px"><label class="lk" style="cursor:pointer">Nahrát GPX z Mapy.cz<input type="file" accept=".gpx,application/gpx+xml,.xml" data-gpxday="${d}" hidden></label></div>
+  <div class="row" style="margin-top:10px"><label class="lk" style="cursor:pointer">Nahrát GPX z Mapy.cz<input type="file" data-gpxday="${d}" hidden></label></div>
   <label class="f" style="margin-top:8px">Odkaz na trasu z Mapy.cz (Sdílet → Kopírovat odkaz)<input data-day="${d}" data-dk="mlink" value="${esc(w.mlink)}" placeholder="https://mapy.com/s/…" inputmode="url"></label>
   <div class="grid" style="margin-top:10px"><label class="f">Počasí<select data-day="${d}" data-dk="wx">${WX.map(x=>`<option${w.wx===x?' selected':''}>${x}</option>`).join('')}</select></label>
   <label class="f">Min °C${pmIn(`data-day="${d}" data-dk="tmin"`,w.tmin,'Minimální teplota')}</label><label class="f">Max °C${pmIn(`data-day="${d}" data-dk="tmax"`,w.tmax,'Maximální teplota')}</label>
   <label class="f">Vítr, nárazy km/h<input type="number" inputmode="numeric" data-day="${d}" data-dk="gust" value="${esc(w.gust!=null?Math.round(w.gust)||'':'')}"></label></div>
-  <label class="f" style="margin-top:10px">Plán dne<textarea data-day="${d}" data-dk="plan" placeholder="Trasa, vrchol, chata, kde přespíme…">${esc(w.plan)}</textarea></label></div>`}).join(''):'<p class="warn">Datum návratu je dřív než odjezd.</p>';
+  <label class="f" style="margin-top:10px">Plán dne<textarea data-day="${d}" data-dk="plan" placeholder="Trasa, vrchol, chata, kde přespíme…">${esc(w.plan)}</textarea></label></div>`}).join(''):(t.from&&t.to?'<p class="warn">Datum návratu je dřív než odjezd.</p>':'<p class="mut">Vyplň datum odjezdu a návratu. Pak se tu objeví jednotlivé dny s počasím a zastávkami.</p>');
  const chk=CHECK.map((c,i)=>`<label class="row" style="padding:6px 0;min-height:44px"><input type="checkbox" style="width:22px;height:22px;min-height:0" data-chk="${i}"${(t.chk||{})[i]?' checked':''}>${c}</label>`).join('');
  return `<div class="wrap">${t.sample?'<p class="mut" style="margin-top:14px">Ukázkový výlet. Přepiš ho, nebo si v horním výběru založ nový.</p>':''}
  ${t.status==='done'?`<div class="card" style="margin-top:14px"><b>Výlet je v archivu</b> (ukončen ${t.ended?dfull(ds(new Date(t.ended))):''}).<div class="row" style="margin-top:8px"><button data-act="reopen">Vrátit do přípravy</button><a class="lk" href="#archiv">Archiv výletů</a></div></div>`:''}
@@ -495,7 +498,7 @@ function vBaleni(t){const c=conds(t),items=t.items,done=items.filter(i=>i.packed
   return `<div class="card"><div class="row"><h3>${esc(cat)}</h3><span class="sp"></span><span class="mut num">${d}/${its.length}</span></div>${its.map(i=>`<div class="it${i.packed?' done':''}"><input type="checkbox" data-item="${i.id}" data-ik="packed"${i.packed?' checked':''} aria-label="Zabaleno"><input class="nm" data-item="${i.id}" data-ik="name" value="${esc(i.name)}"><input class="q" type="number" min="1" inputmode="numeric" data-item="${i.id}" data-ik="qty" value="${esc(i.qty)}" aria-label="Počet"><button class="x" data-act="delitem" data-id="${i.id}" aria-label="Smazat">×</button></div>`).join('')}</div>`}).join('');
  return `<div class="wrap"><h2>${mk()}Balení</h2>
  <div class="card"><div class="row"><b>${done} z ${items.length} zabaleno</b><span class="sp"></span><span class="num">${pc} %</span></div><div class="prog" style="margin-top:8px"><i style="width:${pc}%"></i></div>
- ${items.length?`<div class="row" style="margin-top:10px"><button data-act="unpack">Odškrtat vše</button></div>`:''}</div>
+ ${items.length?`<div class="row" style="margin-top:10px">${done<items.length?'<button data-act="packall">✓ Zaškrtnout vše</button>':''}${done?'<button data-act="unpack">Zrušit všechna zaškrtnutí</button>':''}</div>`:''}</div>
  <form id="addf" class="card"><label class="f">Přidat věc (kategorie se doplní sama)<div class="row"><input id="addn" placeholder="Např. čelovka, termoska, nesmeky" style="flex:2 1 180px"><select id="addc" style="flex:1 1 140px"><option value="">Automaticky</option>${S.cats.map(x=>`<option>${esc(x)}</option>`).join('')}</select><button class="pri">Přidat</button></div></label></form>
  <div class="card"><b>Šablony</b><div class="row" style="margin-top:8px"><select id="tplsel" style="flex:1 1 180px">${tpls.map(([id,n])=>`<option value="${esc(id)}">${esc(n)}</option>`).join('')}</select><button data-act="tplapply">Přidat do seznamu</button>${S.tpl.length?'<button data-act="tpldel" style="color:var(--red)">Smazat šablonu</button>':''}</div>
  <div class="row" style="margin-top:8px"><input id="tplname" placeholder="Název nové šablony" style="flex:1 1 180px"><button data-act="tplsave"${items.length?'':' disabled'}>Uložit seznam jako šablonu</button></div></div>
@@ -532,7 +535,7 @@ function vAuto(t){const fs=fuels(t),L=fs.reduce((a,c)=>a+num(c.liters),0),F=fs.r
  <div class="card total"><div><b class="num">${kc(F)}</b><div class="mut">natankováno</div></div><div><b class="num" style="font-size:34px">${km1(L)} l</b><div class="mut">${fs.length} ${pl(fs.length,'tankování','tankování','tankování')}</div></div>${L&&F?`<div><b class="num" style="font-size:34px">${km1(F/L)} Kč</b><div class="mut">průměr za litr</div></div>`:''}</div>
  ${add==='Palivo'?costForm(t,'Palivo'):`<button class="pri" data-act="addform" data-id="Palivo" style="width:100%;min-height:52px;font-size:18px">⛽ Natankoval jsem</button>`}
  <div class="card" style="margin-top:12px">${fs.map(c=>entry(c,t)).join('')||'<span class="mut">Zatím žádné tankování.</span>'}</div>
- <h2>${mk('var(--blue)')}Odhad paliva</h2><div class="card"><div class="grid"><label class="f">Auto<select data-t="car">${carOpts}</select></label><label class="f">Km tam i zpět<input type="number" inputmode="decimal" data-t="km" value="${esc(t.km)}"></label><label class="f">Spotřeba l/100 km<input type="text" inputmode="decimal" data-t="cons" value="${esc(t.cons)}" placeholder="doplň"></label><label class="f">Cena za litr, Kč<input type="text" inputmode="decimal" data-t="fuel" value="${esc(t.fuel)}" placeholder="aktuální cena"></label></div>
+ <h2>${mk('var(--blue)')}Odhad paliva</h2><div class="card"><div class="grid"><label class="f">Auto<select data-t="car">${carOpts}</select></label><label class="f">Km tam i zpět<input type="text" inputmode="decimal" data-t="km" value="${esc(t.km)}"></label><label class="f">Spotřeba l/100 km<input type="text" inputmode="decimal" data-t="cons" value="${esc(t.cons)}" placeholder="doplň"></label><label class="f">Cena za litr, Kč<input type="text" inputmode="decimal" data-t="fuel" value="${esc(t.fuel)}" placeholder="aktuální cena"></label></div>
  ${carKm(t)>0&&Math.round(carKm(t))!==Math.round(num(t.km))?`<button data-act="takekm" style="margin-top:10px">Převzít ${Math.round(carKm(t))} km z itineráře</button>`:''}
  <p style="margin:10px 0 0">Odhad: <b class="num">${kc(fe)}</b> <span class="mut">(${km1(num(t.km)*num(t.cons)/100)} l)${fs.length?'. Do útrat se počítá skutečné tankování.':'. Dokud nezapíšeš tankování, počítá se do útrat odhad.'}</span></p></div>
  <h2>${mk()}Dálniční známky</h2>
@@ -583,7 +586,7 @@ function vDenik(t){const a=t.status==='active';
  <button class="pri" style="margin-top:10px">Zapsat</button><span class="mut" id="diam" style="margin-left:8px"></span></form>
  ${dia||'<p class="mut">Zatím prázdno.</p>'}
  <h2>${mk('var(--blue)')}Záznamy z hodinek</h2>
- <div class="card"><p class="mut" style="margin-top:0">Z hodinek nebo aplikace (Garmin Connect, Strava, Suunto, Amazfit, Apple Zdraví přes export) vyexportuj trasu jako GPX, FIT nebo TCX a nahraj ji sem.</p><label class="lk pri" style="cursor:pointer;color:#fff;background:var(--deep)">Nahrát záznam<input type="file" id="recin" accept=".gpx,.fit,.tcx,.xml,application/octet-stream" multiple hidden></label><span class="mut" id="recm"></span></div>
+ <div class="card"><p class="mut" style="margin-top:0">Z hodinek nebo aplikace (Garmin Connect, Strava, Suunto, Amazfit, Apple Zdraví přes export) vyexportuj trasu jako GPX, FIT nebo TCX a nahraj ji sem.</p><label class="lk pri" style="cursor:pointer;color:#fff;background:var(--deep)">Nahrát záznam<input type="file" id="recin" multiple hidden></label><span class="mut" id="recm"></span></div>
  ${recs}
  <h2>${mk('var(--ok)')}Zajímavosti v okolí</h2>
  <div class="card"><p style="margin-top:0">Tipy pro <b>${esc(t.place||'cíl výletu')}</b>${CN[t.country]?', '+CN[t.country]:''}${P.pos?' nebo podle tvé polohy':''}: vyhlídky, vrcholy, chaty, vodopády, hrady.</p>
@@ -621,7 +624,7 @@ function vNast(){const a=P.ai;
  <div class="card"><label class="f">Moje přezdívka<input id="mein" value="${esc(S.me)}" placeholder="Např. Dan"></label><p class="mut" style="margin:6px 0 0">Pod ní vystupuješ u plateb a ve vyrovnání.</p></div>
  <div class="card"><b>Na slunci</b><label class="chip${P.hc?' on':''}" style="margin-top:8px;width:max-content"><input type="checkbox" id="hcin"${P.hc?' checked':''}>Vysoký kontrast</label></div>
  <h2>${mk('var(--blue)')}Záloha</h2><div class="card"><p class="mut" style="margin-top:0">Data jsou jen v tomhle telefonu. Zálohu dělej pravidelně, hlavně před smazáním aplikace.</p>
- <div class="row"><button class="pri" data-act="backupdrive">Zálohovat na Google Disk</button><button data-act="backup">Stáhnout zálohu</button><label class="lk" style="cursor:pointer">Načíst soubor (záloha nebo výlet)<input type="file" id="impin" accept=".json,application/json" hidden></label></div>
+ <div class="row"><button class="pri" data-act="backupdrive">Zálohovat na Google Disk</button><button data-act="backup">Stáhnout zálohu</button><label class="lk" style="cursor:pointer">Načíst soubor (záloha nebo výlet)<input type="file" id="impin" hidden></label></div>
  <p class="mut">„Zálohovat na Google Disk“ otevře sdílení. Vyber v něm Disk (na iPhonu „Uložit do Souborů“ → Google Drive, nebo aplikaci Disk). Naposledy: ${P.lastBk?new Date(P.lastBk).toLocaleString('cs-CZ'):'zatím nikdy'}.</p></div>
  <h2>${mk('var(--ok)')}AI pomocník (zdarma)</h2><div class="card">
  <div class="seg" style="--dc:var(--deep);flex-wrap:wrap">${[['copy','Zkopírovat dotaz'],['gemini','Gemini'],['local','Lokální AI'],...(SAMPLE?[['claude','Claude']]:[])].map(([k,n])=>`<button data-act="aiprov" data-id="${k}" class="${a.prov===k?'on':''}">${n}</button>`).join('')}</div>
@@ -634,6 +637,31 @@ function vNast(){const a=P.ai;
  <h2>${mk('var(--blue)')}Kurzy měn</h2><div class="card"><p class="mut" style="margin-top:0">Kolik Kč stojí jednotka měny. Orientační, uprav podle aktuálního kurzu.</p><div class="grid">${CURS.filter(c=>c!=='CZK').map(c=>`<label class="f">${c}<input type="text" inputmode="decimal" data-rate="${c}" value="${esc(S.rates[c])}"></label>`).join('')}</div></div>
  <p class="mut">Toulání · data v telefonu · počasí a hledání míst Open-Meteo · mapy Mapy.cz</p><p><a class="lk" href="#vylet">Zpět na výlet</a></p></div>`}
 
+function vSdilet(t){const and=!IOS;
+ return `<div class="wrap"><h2>${mk()}Sdílet</h2>
+ <div class="card" style="text-align:center"><p class="mut" style="margin-top:0">Doporuč Toulání parťákům</p><div id="qrbox" style="min-height:228px;display:grid;place-items:center">${QR?qrImg():'<span class="mut">Připravuji QR kód…</span>'}</div>
+ <p class="num" style="word-break:break-all;margin:8px 0;font-weight:600">${esc(APPURL)}</p>
+ <p class="mut">Naskenuj fotoaparátem druhého telefonu. Každý má v aplikaci jen svoje data, tvoje výlety se tím nesdílí.</p>
+ <div class="row" style="justify-content:center"><button class="pri" data-act="shareapp">Sdílet odkaz</button><button data-act="copyapp">Kopírovat odkaz</button></div></div>
+ <h2>${mk('var(--blue)')}Poslat výlet parťákům</h2><div class="card"><p class="mut" style="margin-top:0">Výlet <b>${esc(t.name||'Bez názvu')}</b> pošleš souborem přes WhatsApp, Messenger nebo e-mail. Parťák ho otevře v Toulání přes Nastavení → Načíst soubor${and?', na Androidu stačí soubor sdílet do Toulání':''}.</p>
+ <div class="row"><button class="pri" data-act="sharetrip">Poslat výlet (soubor)</button><button data-act="sharesum">Poslat souhrn jako zprávu</button><button data-act="copysum">Kopírovat souhrn</button></div></div>
+ <h2>${mk('var(--ok)')}Do Toulání z jiných aplikací</h2><div class="card"><p style="margin-top:0"><b>Android:</b> v Garmin Connect, Stravě, Mapy.cz nebo ve Správci souborů klepni na <b>Sdílet</b> a vyber <b>Toulání</b>. Záznam GPX, FIT nebo TCX se přidá k aktuálnímu výletu do Deníku, soubor s výletem nebo zálohou se načte. Funguje po instalaci na plochu.</p>
+ <p style="margin-bottom:0"><b>iPhone:</b> Apple tohle webovým aplikacím nedovoluje. Soubor ulož do Souborů a nahraj ho v Deníku (záznam) nebo v Nastavení (výlet, záloha).</p></div>
+ <h2>${mk()}Instalace na plochu</h2><div class="card">${INSTALL?'<button class="pri" data-act="install" style="width:100%;min-height:48px;margin-bottom:10px">Nainstalovat Toulání</button>':''}
+ <b>iPhone</b><ol style="margin:6px 0 12px;padding-left:22px"><li>Otevři odkaz v <b>Safari</b>.</li><li>Klepni na <b>Sdílet</b> (čtvereček se šipkou nahoru) a zvol <b>Přidat na plochu</b>.</li></ol>
+ <b>Android</b><ol style="margin:6px 0 0;padding-left:22px"><li>Otevři odkaz v <b>Chromu</b>.</li><li>Klepni na <b>⋮</b> a zvol <b>Instalovat aplikaci</b> nebo <b>Přidat na plochu</b>.</li></ol>
+ <p class="mut" style="margin-bottom:0">Nainstalovaná aplikace funguje i bez signálu.</p></div></div>`}
+const qrImg=()=>`<img src="${QR}" width="220" height="220" alt="QR kód s odkazem na Toulání" style="image-rendering:pixelated;background:#fff;border-radius:8px;padding:4px">`;
+function drawQR(){const box=$('#qrbox');if(!box||QR)return;
+ import('./vendor/qrcode.mjs').then(({default:qrcode})=>{const q=qrcode(0,'M');q.addData(APPURL);q.make();QR=q.createDataURL(8,2);const b=$('#qrbox');if(b)b.innerHTML=qrImg()})
+  .catch(()=>{const b=$('#qrbox');if(b)b.innerHTML='<span class="mut">QR kód teď nejde vytvořit. Pošli odkaz níže.</span>'})}
+/* soubory sdílené z jiných aplikací (Android, share_target v sw.js) */
+async function handleShared(){if(!/[?&]shared=1/.test(location.search)||!('caches' in window))return;history.replaceState(null,'',location.pathname+location.hash);
+ try{const c=await caches.open('toulani-share'),keys=await c.keys();if(!keys.length)return;const tracks=[];let msg='';
+  for(const k of keys){const r=await c.match(k);await c.delete(k);if(!r)continue;const name=decodeURIComponent(r.headers.get('X-Name')||'soubor'),blob=await r.blob(),f=new File([blob],name,{type:blob.type});
+   const head=(await blob.slice(0,64).text()).trimStart();
+   if(/\.(json|txt)$/i.test(name)||head.startsWith('{')){try{msg=importData(JSON.parse(await blob.text()));touch()}catch(e){msg=e.message||'Soubor nejde načíst.'}}else tracks.push(f)}
+  if(tracks.length){location.hash='denik';render();await addRecs(tracks)}else{if(msg)location.hash='vylet';render();if(msg)toast(msg)}}catch(e){toast('Sdílený soubor nejde načíst.')}}
 let AUTOADD='',VIGC='',ADDC=false;
 function drawMap(){const box=$('#mapbox');if(!box)return;const t=T(),sp=span(t);if(!sp)return;
  const W=box.clientWidth,H=box.clientHeight,pts=[],tracks=[];
@@ -656,12 +684,12 @@ function drawMap(){const box=$('#mapbox');if(!box)return;const t=T(),sp=span(t);
  svg.innerHTML=g+lines+dots+labs}
 let mapRO=null,profRO=null;
 function render(){const t=T(),cur=tab();
- const v={vylet:vVylet,baleni:vBaleni,auto:vAuto,utraty:vUtraty,denik:vDenik,nouze:vNouze,archiv:vArchiv,nastaveni:vNast}[cur](t);
+ const v={vylet:vVylet,baleni:vBaleni,auto:vAuto,utraty:vUtraty,denik:vDenik,nouze:vNouze,archiv:vArchiv,nastaveni:vNast,sdilet:vSdilet}[cur](t);
  $('#root').innerHTML=hero(t)+nav(cur)+`<main>${v}</main><div style="height:30px"></div>`;paintSave();
  if(mapRO){mapRO.disconnect();mapRO=null}const mb=$('#mapbox');if(mb){mapRO=new ResizeObserver(drawMap);mapRO.observe(mb)}
  document.querySelectorAll('[data-pday]').forEach(b=>{const w=t.days[b.dataset.pday];b._pts=w&&w.gpx&&w.gpx.pts});
  document.querySelectorAll('[data-prec]').forEach(b=>{const r=t.recs.find(x=>x.id===b.dataset.prec);b._pts=r&&r.pts});
- if(profRO){profRO.disconnect();profRO=null}const pf=document.querySelectorAll('[data-prof]');if(pf.length){profRO=new ResizeObserver(drawProfiles);pf.forEach(b=>profRO.observe(b))}}
+ if(profRO){profRO.disconnect();profRO=null}const pf=document.querySelectorAll('[data-prof]');if(pf.length){profRO=new ResizeObserver(drawProfiles);pf.forEach(b=>profRO.observe(b))}drawQR()}
 
 /* ================= actions ================= */
 function setT(k,v){const t=T();if(k==='crew'){t.crew=v.split(',').map(s=>s.trim()).filter(Boolean);if(t.crew.length>1)t.people=t.crew.length}else t[k]=v;delete t.sample;
@@ -728,7 +756,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  const t=T(),a=b.dataset.act,id=b.dataset.id;
  if(a==='neg'){const inp=b.parentElement.querySelector('input');const v=inp.value.trim();inp.value=v.startsWith('-')?v.slice(1):'-'+(v||'');if(inp.value!=='-')inp.dispatchEvent(new Event('change',{bubbles:true}));else inp.focus();return}
  if(a==='delitem'){t.items=t.items.filter(i=>i.id!==id)}
- else if(a==='unpack'){t.items.forEach(i=>i.packed=false)}
+ else if(a==='packall'){t.items.forEach(i=>i.packed=true);toast('Vše zabaleno.')}
+ else if(a==='unpack'){if(Date.now()-confirmDel>4000){confirmDel=Date.now();b.textContent='Opravdu? Klepni znovu';return}t.items.forEach(i=>i.packed=false)}
  else if(a==='addsug'){const s=suggestions(t)[+id];if(s)t.items.push({id:uid(),...s,packed:false})}
  else if(a==='addall'){suggestions(t).forEach(s=>t.items.push({id:uid(),...s,packed:false}))}
  else if(a==='tplapply'){const v=$('#tplsel').value;const list=v[0]==='b'&&TPLB[+v.slice(1)]?TPLB[+v.slice(1)][1].map(([n,c,q])=>({name:n,cat:c,qty:q||1})):((S.tpl.find(x=>x.id===v)||{}).items||[]);
@@ -766,12 +795,16 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  else if(a==='backup'||a==='backupdrive'){if(await backup(a==='backupdrive')){P.lastBk=Date.now();saveP();render()}return}
  else if(a==='sharetrip'){saveFile(`toulani-${fname(t.name)}.json`,JSON.stringify({toulani:2,trip:t}),'application/json',true);return}
  else if(a==='copysum'){copyText(tripSummary(t));return}
+ else if(a==='sharesum'){shareText(t.name||'Výlet',tripSummary(t));return}
+ else if(a==='shareapp'){shareText('Toulání','Toulání – parťák na výlety autem do hor. Funguje i bez signálu.',APPURL);return}
+ else if(a==='copyapp'){copyText(APPURL);return}
+ else if(a==='install'){if(INSTALL){const p=INSTALL;INSTALL=null;try{await p.prompt()}catch(e){}}render();return}
  else if(a==='aiprov'){P.ai.prov=id;saveP();render();return}
  else if(a==='aitest'){const m=$('#aitm');m.textContent='Zkouším…';try{const r=await ai('Odpověz jedním slovem: Ahoj');m.textContent='Funguje: '+r.trim().slice(0,40)}catch(x){m.textContent=x.msg||'Nefunguje.'}PASTE=null;return}
  else return;
  delete t.sample;touch();render()});
 window.addEventListener('hashchange',()=>{AUTOADD='';ADDC=false;render();scrollTo(0,0)});
-render();
+render();handleShared();
 }
 </script>
 </body>
