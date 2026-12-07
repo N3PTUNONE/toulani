@@ -1,5 +1,5 @@
-// Toulání – offline: aplikace se uloží do telefonu, počasí a mapy jdou z internetu.
-const V = 'toulani-v3';
+﻿// Toulání – offline: aplikace se uloží do telefonu, počasí a mapy jdou z internetu.
+const V = 'toulani-v4';
 const SHARE = 'toulani-share';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './vendor/qrcode.mjs'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
