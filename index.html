@@ -76,7 +76,7 @@ nav.tabs a.sos:not(.on){color:var(--redt)}
 .sign.back{background:#d9d4c0;padding:10px 16px 10px 40px;min-height:62px;clip-path:polygon(26px 0,100% 0,100% 100%,26px 100%,0 50%)}
 .sign.back .sn b{font-size:21px}.sign.back:active{transform:translateX(-4px)}
 .rem{display:grid;grid-template-columns:1fr auto 36px;gap:6px;align-items:center;border-bottom:1px solid var(--line)}.rem label{display:flex;align-items:center;gap:12px;min-height:52px;cursor:pointer;font-size:17px;overflow-wrap:anywhere}.rem input{width:26px;height:26px;min-height:0;flex:none;margin:0;accent-color:var(--ok)}.rem small{display:block;font-size:14px;color:var(--mut)}.rem small.late{color:var(--redt);font-weight:600}.rem.done label span{text-decoration:line-through;color:var(--mut)}.rem button{font-size:15px;padding:6px 10px}.rem .x{font-size:24px;padding:0;min-width:36px}.remf{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:10px}.remf input:first-child{grid-column:1/4}
-.late{color:var(--redt);font-weight:600}.trf{border:0;padding:0;margin:14px 0 0}.trf legend{padding:0;font-size:15px;color:var(--mut);font-weight:500;margin-bottom:4px}.left{position:relative;display:block;color:var(--ink);text-decoration:none}.left b{display:block;font:700 23px/1.1 "Barlow Condensed",sans-serif;margin-bottom:4px}.aick{display:flex;align-items:center;gap:12px;min-height:50px;padding:4px 0;border-bottom:1px solid var(--line);cursor:pointer}.aick input{width:26px;height:26px;min-height:0;flex:none;margin:0;accent-color:var(--ok)}.aick small{display:block;font-size:14px;color:var(--mut)}
+.chl{margin:0;padding-left:22px}.chl li{margin:4px 0;overflow-wrap:anywhere}.late{color:var(--redt);font-weight:600}.trf{border:0;padding:0;margin:14px 0 0}.trf legend{padding:0;font-size:15px;color:var(--mut);font-weight:500;margin-bottom:4px}.left{position:relative;display:block;color:var(--ink);text-decoration:none}.left b{display:block;font:700 23px/1.1 "Barlow Condensed",sans-serif;margin-bottom:4px}.aick{display:flex;align-items:center;gap:12px;min-height:50px;padding:4px 0;border-bottom:1px solid var(--line);cursor:pointer}.aick input{width:26px;height:26px;min-height:0;flex:none;margin:0;accent-color:var(--ok)}.aick small{display:block;font-size:14px;color:var(--mut)}
 .spot{display:grid;grid-template-columns:1fr auto 36px;gap:8px;align-items:center;min-height:64px;padding:8px 0;border-bottom:1px solid var(--line)}.spot b{overflow-wrap:anywhere}.spot small{display:block;font-size:14px;color:var(--mut)}.spot a{display:inline-block;padding:4px 0}.spot div>b{display:block}.sw2>b{display:inline!important}.spot .x{min-width:36px}.sw2{text-align:right;max-width:170px}.sw2 i{font-style:normal;font-size:24px;margin-right:6px;vertical-align:-3px}.sw2 b{font:700 23px/1 "Barlow Condensed",sans-serif}.ds{width:auto;min-height:44px;font-size:16px;margin-top:4px}
 .sw{position:relative}.sw .sign{padding-right:76px}.sw.bk .sign{padding-right:54px}.dots{position:absolute;top:0;right:28px;width:44px;height:74px;padding:0;border:0;background:none;color:var(--signink)}.sw.bk .dots{right:4px;height:62px}.dots svg{width:22px;height:22px;display:block;margin:auto}.menu{position:relative;margin:-4px 0 16px;padding:10px;background:var(--card);border-radius:8px}.menu button{flex:1;background:var(--bg)}.del{color:var(--redt)}
 .sign.new{background:var(--deep);color:#fff}.sign .big2{width:24px;text-align:center}
@@ -254,7 +254,9 @@ const rows=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object').map(x=>(
 function migrate(s){const old=!(s.v>=3),fixI=a=>rows(a).map(i=>({...i,name:String(i.name??''),cat:old?newCat(i.cat,i.name):i.cat||'Ostatní'}));
  s.trips=rows(s.trips).filter(t=>!t.sample&&!(old&&t.name==='Nový výlet'&&!t.place&&!t.from&&!t.notes&&!['items','costs','diary','recs'].some(k=>(t[k]||[]).length)));
  s.trips.forEach(t=>{t.name=t.name||'Výlet';t.crew=Array.isArray(t.crew)?t.crew:[];t.chk=t.chk||{};t.iceTel=t.iceTel||'';t.notes=t.notes||'';if(!CN[t.country])t.country='CZ';
-  t.items=fixI(t.items);t.diary=rows(t.diary);t.recs=rows(t.recs);t.routes=rows(t.routes);t.points=rows(t.points);t.trans=(Array.isArray(t.trans)?t.trans:[]).filter(k=>Object.hasOwn(TR,k));if(!t.trans.length)t.trans=['car'];t.legs=rows(t.legs).filter(x=>x.kind!=='car'&&Object.hasOwn(TR,x.kind)).map(x=>({...x,d:isD(x.d)?x.d:'',time:isH(x.time)?x.time:'',arr:isH(x.arr)?x.arr:''}));t.rem=rows(t.rem).filter(x=>x.text).map(x=>({...x,d:/^\d{4}-\d\d-\d\d$/.test(x.d)?x.d:'',time:/^\d\d:\d\d$/.test(x.time)?x.time:''}));t.plan=Object.fromEntries(Object.entries(t.plan&&typeof t.plan==='object'?t.plan:{}).filter(([k,v])=>/^\d{4}-\d\d-\d\d$/.test(k)&&typeof v==='string'));t.costs=rows(t.costs).map(c=>({cur:'CZK',payer:'',...c}));
+  t.items=fixI(t.items);t.diary=rows(t.diary);t.recs=rows(t.recs);t.routes=rows(t.routes);t.points=rows(t.points);t.trans=(Array.isArray(t.trans)?t.trans:[]).filter(k=>Object.hasOwn(TR,k));if(!t.trans.length)t.trans=['car'];['name','place','from','to','notes'].forEach(k=>t[k]=String(t[k]??''));t.crew=t.crew.map(String);['del','mt','hs'].forEach(k=>{t[k]=Object.fromEntries(Object.entries(t[k]&&typeof t[k]==='object'?t[k]:{}).filter(([q,v])=>/^[\w:-]+$/.test(q)&&(k==='hs'?Array.isArray(v):Number.isFinite(v))))});
+  t.routes=t.routes.filter(x=>x.from&&x.to).map(x=>({...x,pts:Array.isArray(x.pts)?x.pts:[]}));t.diary=t.diary.map(x=>({...x,places:Array.isArray(x.places)?x.places.map(String):[]}));t.recs=t.recs.map(x=>({...x,pts:Array.isArray(x.pts)?x.pts:[]}));t.points=t.points.map(x=>({...x,name:String(x.name??'')}));
+  t.legs=rows(t.legs).filter(x=>x.kind!=='car'&&Object.hasOwn(TR,x.kind)).map(x=>({...x,d:isD(x.d)?x.d:'',time:isH(x.time)?x.time:'',arr:isH(x.arr)?x.arr:''}));t.rem=rows(t.rem).filter(x=>x.text).map(x=>({...x,d:/^\d{4}-\d\d-\d\d$/.test(x.d)?x.d:'',time:/^\d\d:\d\d$/.test(x.time)?x.time:''}));t.plan=Object.fromEntries(Object.entries(t.plan&&typeof t.plan==='object'?t.plan:{}).filter(([k,v])=>/^\d{4}-\d\d-\d\d$/.test(k)&&typeof v==='string'));t.costs=rows(t.costs).map(c=>({cur:'CZK',payer:'',...c}));
   if(t.days){const n=[];Object.keys(t.days).sort().forEach((d,i)=>{const w=t.days[d]||{},L=[];
     (w.stops||[]).forEach(p=>t.points.push({id:uid(),name:p.name||'Bod',...(hasC(p)?{lat:p.lat,lon:p.lon}:{}),note:`Den ${i+1}${num(p.km)?`, ${tv(p.km)} km`:''}`}));
     if(w.plan)L.push(w.plan);if(w.mlink)L.push(w.mlink);if(w.wx||(w.tmax!==''&&w.tmax!=null))L.push(`Počasí: ${w.wx||''} ${tv(w.tmin)} až ${tv(w.tmax)} °C`);
@@ -274,7 +276,7 @@ S=migrate(S);
 let ART=null,dirty=false,saving=false,DL=null,SAMPLE=null;
 const BLANK=newTrip('','');
 const T=()=>S.trips.find(t=>t.id===S.cur)||S.trips[0]||BLANK;
-function touch(){S.updated=Date.now();dirty=true;try{localStorage.setItem('partak',JSON.stringify(S))}catch(e){toast('Úložiště je plné, udělej zálohu a smaž staré záznamy.')}paintSave()}
+function touch(){S.trips.forEach(stamp);S.updated=Date.now();dirty=true;try{localStorage.setItem('partak',JSON.stringify(S))}catch(e){toast('Úložiště je plné, udělej zálohu a smaž staré záznamy.')}paintSave()}
 function paintSave(){const b=$('#saveb');if(b){b.hidden=!(dirty&&ART);b.textContent=saving?'Ukládám…':'Uložit'}}
 const APPSRC=document.getElementById('app').textContent;
 const HEAD=document.head.innerHTML.replace(/<style id="css">[\s\S]*<\/style>/,'');
@@ -293,6 +295,78 @@ let INSTALL=null,QR='';
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;if(tab()==='sdilet')render()});
 if(!IN_CLAUDE&&'serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
+/* ================= slučování mezi telefony =================
+ stamp() při každém uložení porovná výlet s posledním stavem: změněným záznamům dá čas m, smazané zapíše do t.del,
+ u textů si pamatuje otisky starších znění (t.hs), aby šlo poznat, kdo vychází z čí verze.
+ shortcut: u záznamů vyhraje novější čas podle hodin telefonu, řešit jinak až kdyby se hodiny lišily o víc než minuty */
+const COL={points:'místo',routes:'trasa',recs:'záznam trasy',legs:'spoj',costs:'výdaj',diary:'zápis v deníku',rem:'připomínka'};
+const FG={nazev:['name'],misto:['place'],zeme:['country'],termin:['from','to'],doprava:['trans'],lide:['crew','people'],rozpocet:['budget'],auto:['car','km','cons','fuel']};
+const FGN={nazev:'název',misto:'cíl',zeme:'země',termin:'termín',doprava:'doprava',lide:'kdo jede',rozpocet:'rozpočet',auto:'auto a palivo'};
+const h32=v=>{let a=5381;for(const c of String(v||''))a=(a*33^c.codePointAt(0))>>>0;return a.toString(36)};
+const SNAP=new Map();let SYNC=false;
+function sig(t){const o={};for(const g in FG)o['f:'+g]=JSON.stringify(FG[g].map(k=>t[k]??''));for(const k in COL)(t[k]||[]).forEach(x=>o[x.id]=JSON.stringify({...x,m:0}));t.items.forEach(i=>o['i:'+i.id]='1');if(t.notes)o.n=t.notes;Object.keys(t.plan).forEach(d=>{if(t.plan[d])o['p:'+d]=t.plan[d]});return o}
+function stamp(t){if(!SYNC)return;const a=SNAP.get(t.id),b=sig(t),n=Date.now(),txt=k=>k==='n'||k.startsWith('p:');t.mt=t.mt||{};t.del=t.del||{};t.hs=t.hs||{};
+ for(const k in b){if(k.startsWith('i:')||(a&&a[k]===b[k]))continue;if(txt(k)||k.startsWith('f:')){t.mt[k]=n;if(a&&a[k]&&txt(k))t.hs[k]=[...(t.hs[k]||[]),h32(a[k])].slice(-20)}else for(const c in COL){const x=(t[c]||[]).find(y=>y.id===k);if(x)x.m=n}}
+ for(const k in a||{})if(!(k in b)){if(txt(k)){t.mt[k]=n;t.hs[k]=[...(t.hs[k]||[]),h32(a[k])].slice(-20)}else if(!k.startsWith('f:'))t.del[k.replace('i:','')]=n}
+ SNAP.set(t.id,sig(t))}
+const snapAll=()=>{SYNC=true;SNAP.clear();S.trips.forEach(t=>SNAP.set(t.id,sig(t)))};
+const lastCh=t=>Math.max(0,...Object.values(t.mt||{}),...Object.values(t.del||{}),...Object.keys(COL).flatMap(k=>t[k].map(x=>num(x.m))));
+/* moje verze a, cizí verze b; vrátí sloučený výlet a co se v něm oproti a změní */
+function mergeTrip(a,b,parts,by){const t=JSON.parse(JSON.stringify(a)),cap=Date.now()+864e5,M=x=>Math.min(num(x),cap),log=[],lab=(k,x)=>k==='routes'||k==='legs'?`${(x.from||{}).name??x.from} → ${(x.to||{}).name??x.to}`:k==='costs'?`${x.cat}${x.name?', '+x.name:''}, ${money(num(x.amount),x.cur||'CZK')}`:k==='diary'?dl(x.date):k==='rem'?x.text:x.name;
+ for(const k in b.del)t.del[k]=Math.max(num(t.del[k]),M(b.del[k]));
+ for(const g in FG){const k='f:'+g;if(g==='rozpocet'&&!parts.includes('costs'))continue;if(M(b.mt[k])>num(a.mt[k])){if(JSON.stringify(FG[g].map(f=>a[f]??''))!==JSON.stringify(FG[g].map(f=>b[f]??''))){FG[g].forEach(f=>{if(b[f]!=null)t[f]=b[f]});if(g==='misto'){t.lat=b.lat;t.lon=b.lon;delete t.wx}log.push(['~',FGN[g],g==='termin'?term(b):g==='doprava'?how(b):g==='misto'?b.place:g==='nazev'?b.name:''])}t.mt[k]=M(b.mt[k])}}
+ for(const c in COL){if(!parts.includes(c)&&['costs','diary','rem'].includes(c))continue;const mine=new Map(t[c].map(x=>[x.id,x])),out=[];
+  t[c].forEach(x=>{const y=b[c].find(z=>z.id===x.id),d=num(t.del[x.id]);if(d&&d>=Math.max(num(x.m),y?M(y.m):0)){log.push(['-',COL[c],lab(c,x)]);return}
+   if(y&&M(y.m)>num(x.m)){const z={...y,m:M(y.m)};if(z.pts&&!z.pts.length&&x.pts)z.pts=x.pts;if(JSON.stringify({...z,m:0,pts:0})!==JSON.stringify({...x,m:0,pts:0}))log.push(['~',COL[c],lab(c,z)]);out.push(z)}else{if(y&&y.pts&&x.pts&&!x.pts.length)x.pts=y.pts;out.push(x)}});
+  b[c].forEach(y=>{if(mine.has(y.id)||(t.del[y.id]&&num(t.del[y.id])>=M(y.m)))return;out.push({...y,...(y.m?{m:M(y.m)}:{})});log.push(['+',COL[c],lab(c,y)])});t[c]=out}
+ /* balení má každý svoje: cizí věci se jen přidají */
+ if(parts.includes('items')){const have=new Set(t.items.map(i=>plain(i.name)));b.items.forEach(i=>{if(have.has(plain(i.name))||a.del[i.id])return;have.add(plain(i.name));t.items.push({...i,packed:false});log.push(['+','věc k zabalení',i.name])})}
+ const text=(k,x,y,name)=>{x=x||'';y=y||'';const A=a.hs[k]||[],B=b.hs[k]||[];let v=x;if(x!==y){const mineOld=B.includes(h32(x)),theirOld=A.includes(h32(y));
+   if(mineOld&&theirOld)v=B.length>A.length?y:x;else if(mineOld)v=y;else if(theirOld)v=x;else if(y.includes(x))v=y;else if(!x.includes(y)){v=`${x}\n\n${by||'Parťák'}: ${y}`;log.push(['=',name,''])}
+   if(v===y)log.push(['~',name,''])}
+  const H=[...new Set([...A,...B,...(x&&x!==v?[h32(x)]:[]),...(y&&y!==v?[h32(y)]:[])])].slice(-20);if(H.length)t.hs[k]=H;return v};
+ t.notes=text('n',a.notes,b.notes,'poznámky');new Set([...Object.keys(a.plan),...Object.keys(b.plan),...Object.keys(b.hs).filter(k=>k.startsWith('p:')).map(k=>k.slice(2))]).forEach(d=>{const v=text('p:'+d,a.plan[d],b.plan[d],'program '+dl(d));if(v)t.plan[d]=v;else delete t.plan[d]});
+ const sp=span(t);if(sp&&(t.from!==a.from||t.to!==a.to))Object.keys(t.plan).forEach(d=>{if(!sp.days.includes(d)){if(!t.notes.includes(t.plan[d]))t.notes=[t.notes,`${dl(d)}: ${t.plan[d]}`].filter(Boolean).join('\n\n');delete t.plan[d]}});
+ return {t,log}}
+/* co se pošle: nikdy kontakt v nouzi, komu jsem nechal trasu, ani co mám sbalené */
+const PARTS=[['items','Balení'],['costs','Útraty a rozpočet'],['rem','Připomínky'],['diary','Deník']];
+const sendP=()=>P.send||(P.send={items:1,costs:1,rem:0,diary:0});
+function payload(t,lite){const on=PARTS.map(([k])=>k).filter(k=>sendP()[k]),o={};['id','name','place','country','lat','lon','from','to','trans','crew','people','car','km','cons','fuel','points','routes','recs','legs','plan','notes','del','mt','hs',...on,...(on.includes('costs')?['budget']:[])].forEach(k=>{if(t[k]!=null)o[k]=t[k]});
+ if(o.items)o.items=o.items.map(({id,name,cat,qty})=>({id,name,cat,qty}));if(o.costs)o.costs=o.costs.map(({vig,...c})=>c);if(o.diary)o.diary=o.diary.map(x=>({by:S.me,...x}));
+ if(lite){const f=a=>simplify(a,40).map(p=>[+(+p[0]).toFixed(4),+(+p[1]).toFixed(4)]);o.routes=o.routes.map(x=>({...x,pts:f(x.pts)}));o.recs=o.recs.map(x=>({...x,pts:[]}))}
+ return {toulani:4,by:S.me,parts:on,trip:o}}
+async function pack(o){let u=new TextEncoder().encode(JSON.stringify(o)),c='0',b='';if(window.CompressionStream)try{u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());c='1'}catch(e){}
+ u.forEach(x=>b+=String.fromCharCode(x));return c+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')+'z'} // z na konci prozradí useknutý odkaz
+async function unpack(s){const bad={msg:'Odkaz je neúplný nebo poškozený. Ať ti ho parťák pošle znovu, nebo pošle soubor.'};if(!/^[01].+z$/.test(s))throw bad;let u;try{u=Uint8Array.from(atob(s.slice(1,-1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))}catch(e){throw bad}
+ if(s[0]==='1'){if(!window.DecompressionStream)throw {msg:'Tenhle prohlížeč odkaz neumí otevřít. Aktualizuj telefon, nebo ať ti parťák pošle soubor.'};
+  try{const rd=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),a=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;n+=value.length;if(n>5e6)throw 0;a.push(value)}u=new Uint8Array(await new Blob(a).arrayBuffer())}catch(e){throw bad}}
+ try{return JSON.parse(new TextDecoder().decode(u))}catch(e){throw bad}}
+/* příjem: nejdřív náhled, zapíše se až po potvrzení */
+let PEND=null,PERR='';
+function setPend(o,code){if(!o||!o.toulani||!o.trip||typeof o.trip!=='object')throw new Error('Tohle není výlet z Toulání.');const d=migrate({v:o.toulani,trips:[o.trip]});if(!d.trips.length)throw new Error('Výlet je prázdný.');PEND={d,code:code||'',by:String(o.by||'').slice(0,40),parts:Array.isArray(o.parts)?o.parts:PARTS.map(x=>x[0])};PERR=''}
+async function openLink(code){PEND=null;PERR='';try{setPend(await unpack(code),code)}catch(e){PERR=e.msg||e.message||'Odkaz nejde otevřít.'}if(tab()==='prijem')render();else location.hash='prijem'}
+function grab(){const m=location.hash.match(/^#t=([\w-]+)/);if(m){history.replaceState(null,'','#prijem');openLink(m[1])}}
+const meName=t=>{if(!S.me)return;t.crew=t.crew.map(n=>n==='Já'?S.me:n);t.costs.forEach(c=>{if(c.payer==='Já')c.payer=S.me})};
+function takePend(){const {d,by,parts}=PEND,b=d.trips[0],i=S.trips.findIndex(x=>x.id===b.id);let t;d.cats.forEach(c=>{if(!S.cats.includes(c)&&b.items.some(x=>x.cat===c))S.cats.splice(-1,0,c)});
+ if(i>=0){const a=S.trips[i],old=!a.sent||lastCh(a)>a.sent;t=mergeTrip(a,b,parts,by).t;if(!old)t.sent=Date.now();S.trips[i]=t}
+ else{t=b;const l=S.trips[0]||{};t.ice=l.ice||'';t.iceTel=l.iceTel||'';t.route='';t.items.forEach(x=>x.packed=false);t.sent=Date.now();S.trips.unshift(t)}
+ t.items.forEach(x=>toCatalog(x.name,S.catalog.some(c=>low(c.name)===low(x.name))?'':x.cat));t.got=Date.now();S.cur=t.id;SNAP.set(t.id,sig(t));PEND=null;MTRIP='';WXT=0;touch();return i>=0}
+function vPrijem(){const card=`<form id="linkf" class="card"><label class="f">Odkaz od parťáka<textarea name="link" rows="3" placeholder="Vlož celou zprávu nebo odkaz" autocapitalize="off"></textarea></label><div class="row" style="margin-top:10px"><button type="button" data-act="linkin">Vložit ze schránky</button><button class="pri">Otevřít</button></div></form><label class="lk" style="cursor:pointer">Načíst soubor s výletem<input type="file" id="impin" hidden></label>`;
+ if(!PEND)return `<div class="wrap"><h2>Přijmout výlet</h2>${PERR?`<div class="alert r" style="margin-bottom:12px">${esc(PERR)}</div>`:''}${card}</div>`;
+ const {d,by,parts}=PEND,b=d.trips[0],a=S.trips.find(x=>x.id===b.id),who=by||'Parťák',safari=IOS&&PEND.code&&!IN_CLAUDE&&!navigator.standalone;let body;
+ if(a){const {log}=mergeTrip(a,b,parts,by),g={'+':'Přibude','~':'Změní se','-':'Zmizí, protože to parťák smazal','=':'Upravili jste oba, zachovají se oba texty'};
+  body=log.length?Object.keys(g).map(k=>{const L=log.filter(x=>x[0]===k);return L.length?`<h3 style="margin:16px 0 4px">${g[k]} (${L.length})</h3><ul class="chl">${L.slice(0,12).map(x=>`<li>${esc(x[1])}${x[2]?': <b>'+esc(x[2])+'</b>':''}</li>`).join('')}${L.length>12?`<li>a další ${L.length-12}</li>`:''}</ul>`:''}).join('')+'<p class="mut">Ostatní zůstane, jak to máš. Tvoje vlastní změny se nepřepíšou starší verzí.</p>':'<p>Nic nového tu není, všechno už máš.</p>';
+  body+=`<div class="row" style="margin-top:14px">${log.length?'<button class="pri" data-act="pendok">Sloučit s mým výletem</button>':''}<button data-act="pendno">${log.length?'Nechat být':'Zavřít'}</button></div>`}
+ else body=`<ul class="chl">${[['points','Místa'],['routes','Trasy'],['legs','Spoje'],['items','Věci k zabalení'],['costs','Výdaje'],['rem','Připomínky'],['diary','Zápisy v deníku']].filter(([k])=>b[k].length).map(([k,n])=>`<li>${n}: <b>${b[k].length}</b></li>`).join('')||'<li>Zatím jen cíl a termín</li>'}</ul><div class="row" style="margin-top:14px"><button class="pri" data-act="pendok">Přidat mezi moje výlety</button><button data-act="pendno">Nechat být</button></div>`;
+ return `<div class="wrap"><h2>${esc(who)} posílá výlet</h2>${safari?'<div class="alert" style="margin-bottom:12px"><b>Máš Toulání na ploše?</b> Tady v prohlížeči má iPhone oddělená data. Zkopíruj odkaz, otevři Toulání z plochy a vlož ho přes Nový výlet → Mám výlet od parťáka.<div style="margin-top:8px"><button class="pri" data-act="pendcopy">Kopírovat odkaz</button></div></div>':''}<div class="card"><b style="font-size:20px">${esc(b.name)}</b><div class="mut">${esc([b.place!==b.name?b.place:'',term(b)].filter(Boolean).join(', '))}</div>${body}</div></div>`}
+function vPoslat(t){const o=sendP(),w=x=>new Date(x).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'numeric',minute:'2-digit'});
+ return `<div class="wrap"><h2>Poslat parťákům</h2>${S.me?'':'<div class="card"><label class="f">Tvoje přezdívka<input id="mein" value="" placeholder="Např. Dan"></label><p class="mut" style="margin:6px 0 0">Ať je vidět, od koho výlet je a kdo co platil.</p></div>'}
+ <div class="card"><b>Plán, místa, trasy a poznámky se pošlou vždy. Přidat ještě:</b><div class="chips" style="margin-top:8px">${PARTS.map(([k,n])=>`<label class="chip"><input type="checkbox" data-send="${k}"${o[k]?' checked':''}>${n}</label>`).join('')}</div><p class="mut" style="margin:8px 0 0">Kontakt v nouzi se neposílá nikdy.</p></div>
+ <div class="card"><b>Jste daleko od sebe</b><p class="mut" style="margin:4px 0 8px">Celý výlet je přímo v odkazu, nikam se neukládá. Přečte ho každý, kdo odkaz má. Záznamy z hodinek se pošlou bez čáry na mapě.</p><div class="row"><button class="pri" data-act="sendlink">Poslat odkaz</button><button data-act="copylink">Kopírovat odkaz</button></div></div>
+ <div class="card"><b>Jste spolu, i bez internetu</b><p class="mut" style="margin:4px 0 8px">Ve sdílení vyber LocalSend, AirDrop nebo Quick Share. Soubor jde uložit i do sdílené složky na Google Disku.</p><div class="row"><button class="pri" data-act="sharetrip">Poslat soubor</button></div></div>
+ <div class="card"><b>Jen na přečtení</b><div class="row" style="margin-top:8px"><button data-act="sharesum">Poslat souhrn jako zprávu</button><button data-act="copysum">Kopírovat souhrn</button></div></div>
+ <p class="mut">${[t.sent?`Naposledy posláno nebo sladěno ${w(t.sent)}.`:'',t.sent&&lastCh(t)>t.sent?'<b>Od té doby máš změny.</b>':''].join(' ')} Když parťák něco změní, ať ti výlet pošle zpátky stejným způsobem. Změny se sloučí a nic se nepřepíše.</p><a class="lk" href="#prijem">Přijmout výlet od parťáka</a></div>`}
+
 /* ================= derived ================= */
 function span(t){const a=pd(t.from),b=pd(t.to);if(!a||!b||b<a)return null;const n=Math.round((b-a)/864e5);const days=[];for(let i=0;i<=n;i++){const d=new Date(a);d.setDate(a.getDate()+i);days.push(ds(d))}return {nights:n,days}}
 function parseCo(v){const m=String(v).match(/(-?\d+(?:[.,]\d+)?)[°NnSs]*\s*[,; ]\s*(-?\d+(?:[.,]\d+)?)/);if(!m)return null;const la=num(m[1]),lo=num(m[2]);return Math.abs(la)<=90&&Math.abs(lo)<=180?{lat:la,lon:lo}:null}
@@ -306,7 +380,7 @@ const carKm=t=>t.routes.filter(r=>r.mode!=='walk').reduce((a,r)=>a+num(r.km),0);
 function fuelEst(t){return !hasT(t,'car')?0:num(t.km)*num(t.cons)/100*num(t.fuel)}
 const fuels=t=>t.costs.filter(c=>c.cat==='Palivo');
 const crew=t=>{const c=(t.crew||[]).filter(Boolean);return c.length?c:[S.me||'Já']};
-function tab(){const h=location.hash.slice(1);return ['vylety','novy','upravit','vylet','baleni','katalog','mapa','auto','utraty','denik','spoje','radce','nouze','nastaveni','sdilet'].includes(h)?h:'vylety'}
+function tab(){const h=location.hash.slice(1);return ['vylety','novy','upravit','vylet','baleni','katalog','mapa','auto','utraty','denik','spoje','poslat','prijem','radce','nouze','nastaveni','sdilet'].includes(h)?h:'vylety'}
 function warnings(w){const a=[];if(!w)return a;
  if(w.wx==='Bouřky'||(w.code>=95))a.push(['r','Bouřky: vyraž brzy ráno a hřebeny opusť do poledne.']);
  if(num(w.gust)>=90)a.push(['r',`Vichřice, nárazy až ${Math.round(w.gust)} km/h. Hřebeny vynech.`]);else if(num(w.gust)>=60)a.push(['',`Silný vítr, nárazy až ${Math.round(w.gust)} km/h.`]);
@@ -382,9 +456,9 @@ async function shareText(title,text,url){if(navigator.share&&!IN_CLAUDE){try{awa
 const fname=s=>(s||'vylet').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase();
 function backup(share){return saveFile(`toulani-zaloha-${today()}.json`,JSON.stringify({toulani:2,data:S}),'application/json',share)}
 function importData(o){if(!o||!o.toulani)throw new Error('Tohle není záloha Toulání');
- const d=migrate(o.trip?{v:o.toulani,trips:[o.trip]}:o.data);d.cats.forEach(c=>{if(!S.cats.includes(c)&&(!o.trip||d.trips.some(t=>t.items.some(i=>i.cat===c))))S.cats.splice(-1,0,c)});
- if(!o.trip)d.catalog.forEach(c=>{if(!S.catalog.some(x=>low(x.name)===low(c.name)))S.catalog.push(c)});else d.trips.forEach(t=>t.items.forEach(i=>toCatalog(i.name,S.catalog.some(x=>low(x.name)===low(i.name))?'':i.cat)));
- d.trips.forEach(t=>{const i=S.trips.findIndex(x=>x.id===t.id);if(i>=0)S.trips[i]=t;else S.trips.unshift(t)});if(d.trips[0])S.cur=d.trips[0].id;if(o.trip)return `Výlet „${d.trips[0].name}“ načten.`;
+ if(o.trip){setPend(o);return ''}const d=migrate(o.data);d.cats.forEach(c=>{if(!S.cats.includes(c))S.cats.splice(-1,0,c)});
+ d.catalog.forEach(c=>{if(!S.catalog.some(x=>low(x.name)===low(c.name)))S.catalog.push(c)});
+ d.trips.forEach(t=>{const i=S.trips.findIndex(x=>x.id===t.id);if(i>=0)S.trips[i]=t;else S.trips.unshift(t)});if(d.trips[0])S.cur=d.trips[0].id;snapAll();
  ['tpl','vig'].forEach(k=>d[k].forEach(v=>{if(!S[k].some(x=>x.id===v.id))S[k].push(v)}));if(!S.me&&d.me)S.me=d.me;const n=d.trips.length;return `Načteno ${n} ${pl(n,'výlet','výlety','výletů')}.`}
 function ics(v){const e=pd(v.to),a=new Date(e);a.setDate(e.getDate()+1);const f=x=>`${x.getFullYear()}${pad(x.getMonth()+1)}${pad(x.getDate())}`;
  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Toulani//CS','BEGIN:VEVENT',`UID:${v.id}@toulani`,`DTSTAMP:${f(new Date())}T000000Z`,`DTSTART;VALUE=DATE:${f(e)}`,`DTEND;VALUE=DATE:${f(a)}`,
@@ -560,7 +634,7 @@ const TIPS=[
 const CHECK=['Doklady, průkaz pojištěnce, u zahraničí cestovní pojištění','Nabitý telefon a powerbanka','Stažené offline mapy','Číslo horské služby v telefonu','Trasa nechaná někomu doma','Dálniční známka a palivo','Lékárnička a izotermická fólie','Jízdenky a místenky stažené v telefonu','Online odbavení a palubní lístek v telefonu','Rozměry zavazadel a pravidla pro tekutiny podle dopravce'],CHECKT={5:['car'],7:['train','bus'],8:['plane'],9:['plane']};
 
 /* ================= views ================= */
-const TRIPTABS=['vylet','baleni','mapa','denik','utraty','auto','spoje','upravit'];
+const TRIPTABS=['vylet','baleni','mapa','denik','utraty','auto','spoje','poslat','upravit'];
 const KCT=['#d3222c','#2a6fb5','#1f8a4c','#f2b705'];
 const mark=t=>KCT[[...t.id].reduce((a,c)=>a+c.charCodeAt(0),0)%4];
 const past=t=>t.status==='done'||(!!t.to&&t.to<today());
@@ -573,8 +647,8 @@ const RIDGE='<svg class="mt" viewBox="0 0 400 92" preserveAspectRatio="none" ari
 const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 let FROM=''; // poslední obrazovka výletu, ať se z Nouze a Rádce jde vrátit
 function head(t,cur){const save='<button id="saveb" class="save" hidden>Uložit</button>';
- if(TRIPTABS.includes(cur))return `<header class="top"><div class="wrap"><a class="hb" href="${['auto','upravit','spoje'].includes(cur)?'#vylet':'#vylety'}" aria-label="Zpět">${icon('zpet')}</a><div class="tt"><b>${esc(t.name)}</b><span>${esc(term(t)||t.place||'')}</span></div>${save}<a class="hb sosb" href="#nouze">SOS</a></div></header>`;
- const back=['nastaveni','sdilet','novy'].includes(cur)?(cur==='sdilet'?'#nastaveni':'#vylety'):FROM;
+ if(TRIPTABS.includes(cur))return `<header class="top"><div class="wrap"><a class="hb" href="${['auto','upravit','spoje','poslat'].includes(cur)?'#vylet':'#vylety'}" aria-label="Zpět">${icon('zpet')}</a><div class="tt"><b>${esc(t.name)}</b><span>${esc(term(t)||t.place||'')}</span></div>${save}<a class="hb sosb" href="#nouze">SOS</a></div></header>`;
+ const back=['nastaveni','sdilet','novy','prijem'].includes(cur)?(cur==='sdilet'?'#nastaveni':'#vylety'):FROM;
  return `<header class="top${cur==='vylety'?' home':''}">${cur==='vylety'?RIDGE:''}<div class="wrap">${back?`<a class="hb" href="${back}" aria-label="Zpět">${icon('zpet')}</a>`:''}<a class="logo" href="#vylety">${back?'':LOGO}Toulání</a><span class="sp"></span>${save}${cur==='nastaveni'?'':`<a class="hb" href="#nastaveni" aria-label="Nastavení">${icon('nast')}</a>`}</div></header>`}
 function nav(cur){const L=TRIPTABS.includes(cur)?[['vylet','Přehled'],['baleni','Balení'],['mapa','Mapa'],['denik','Deník'],['utraty','Útraty']]:[['vylety','Výlety'],['katalog','Katalog'],['radce','Rádce'],['nouze','Nouze']];
  return `<nav class="tabs">${L.map(([k,n])=>`<a href="#${k}" class="${k===cur?'on':''} ${k==='nouze'?'sos':''}"${k===cur?' aria-current="page"':''}>${icon(k)}${n}</a>`).join('')}</nav>`}
@@ -593,7 +667,7 @@ function vForm(t){const n=!t;t=t||{name:'',place:'',country:'CZ',from:'',to:'',t
  <fieldset class="trf"><legend>Čím se jede</legend><div class="chips">${Object.keys(TR).map(k=>`<label class="chip"><input type="checkbox" name="trans" value="${k}"${t.trans.includes(k)?' checked':''}>${TR[k][0]}</label>`).join('')}</div></fieldset>
  <label class="f" style="margin-top:12px">Kdo jede, jména odděl čárkou<input name="crew" value="${esc((t.crew||[]).join(', '))}" placeholder="Já, Monča, Petr"></label>
  <button class="pri wide" style="margin-top:18px">${n?'Založit výlet':'Uložit změny'}</button></form>
- ${n?'<p class="mut">Všechno jde později změnit. Místa, věci i trasy přidáš kdykoli během výletu.</p>':'<button class="del" data-act="deltrip" style="margin:26px 0">Smazat výlet</button>'}</div>`}
+ ${n?'<p class="mut">Všechno jde později změnit. Místa, věci i trasy přidáš kdykoli během výletu.</p><a class="lk" href="#prijem">Mám výlet od parťáka</a>':'<button class="del" data-act="deltrip" style="margin:26px 0">Smazat výlet</button>'}</div>`}
 
 const WI={Slunečno:'☀️',Polojasno:'⛅',Zataženo:'☁️',Déšť:'🌧️',Bouřky:'⛈️',Sníh:'🌨️',Mlha:'🌫️'};
 let WXERR='',WXT=0;
@@ -717,7 +791,7 @@ function vVylet(t){const n=t.items.length,d=t.items.filter(i=>i.packed).length,s
  ${hasT(t,'car')?`<a class="go" href="#auto">${icon('auto')}<span class="sp">Auto a známky<small>Tankování, dálniční známky, parkování</small></span></a>`:''}</div>
  <label class="f" style="margin-top:18px">Plán a poznámky<textarea data-t="notes" rows="4" placeholder="Kde spíme, co chceme vidět, co příště jinak">${esc(t.notes)}</textarea></label>
  ${past(t)?'':`<details class="more" data-open="chk"${OPEN.has('chk')?' open':''}><summary>Kontrola před odjezdem</summary><div class="in">${CHECK.map((c,i)=>CHECKT[i]&&!hasT(t,...CHECKT[i])?'':`<label class="row" style="min-height:46px;flex-wrap:nowrap"><input type="checkbox" style="width:24px;height:24px;min-height:0;flex:none" data-chk="${i}"${t.chk[i]?' checked':''}>${c}</label>`).join('')}</div></details>`}
- <div class="row" style="margin:20px 0"><a class="lk" href="#upravit">Upravit výlet</a><button data-act="sharetrip">Poslat parťákům</button><button data-act="dup">Použít znovu</button></div></div>`}
+ <div class="row" style="margin:20px 0"><a class="lk" href="#upravit">Upravit výlet</a><a class="lk" href="#poslat">Poslat parťákům</a><button data-act="dup">Použít znovu</button></div>${t.sent&&lastCh(t)>t.sent?'<p class="mut">Od posledního poslání máš v plánu změny. Pošli ho parťákům znovu.</p>':''}</div>`}
 
 /* balení: 1. výběr z katalogu, 2. odškrtávání */
 let STEP='',PCAT='',EDIT='';
@@ -802,7 +876,7 @@ function vDenik(t){const e=t.diary.find(x=>x.id===EDITD)||{},dt=x=>x.date||ds(ne
  <label class="f">Jaký byl den?<textarea name="text" rows="4" placeholder="Co se povedlo, co stálo za to, co příště jinak">${esc(e.text)}</textarea></label><button type="button" data-act="aidenik" style="margin-top:8px">Sepsat z poznámek s AI</button>${aiBox('denik',t)}
  <div style="margin-top:12px"><span class="mut">Kde se ti líbilo?</span><div class="chips" style="margin-top:6px">${names.map(n=>`<label class="chip"><input type="checkbox" name="pl" value="${esc(n)}"${pls.includes(n)?' checked':''}>${esc(n)}</label>`).join('')}</div><input name="more" style="margin-top:8px" aria-label="Další místa" placeholder="${names.length?'Další místa, odděl čárkou':'Místa, odděl čárkou'}" value="${esc(pls.filter(n=>!names.includes(n)).join(', '))}"></div>
  <div class="row" style="margin-top:14px"><button class="pri wide" style="flex:1">${e.id?'Uložit změny':'Zapsat den'}</button>${e.id?'<button type="button" data-act="editd" data-id="">Zrušit</button>':''}</div></form>
- <div style="margin-top:20px">${t.diary.slice().sort((a,b)=>dt(b)<dt(a)?-1:dt(b)>dt(a)?1:b.ts-a.ts).map(x=>`<article class="dia"><div class="row"><h3>${dl(dt(x))}</h3>${x.rating?`<span class="st" role="img" aria-label="${num(x.rating)} z 5">${'★'.repeat(Math.min(5,num(x.rating)))}</span>`:''}</div>${(x.places||[]).length?`<b>${esc(x.places.join(', '))}</b>`:''}<p>${esc(x.text)}</p>${hasC(x)?`<a class="mut" href="${mPoint(x.lat,x.lon)}" target="_blank" rel="noopener">Místo v Mapy.cz</a> `:''}<div class="row"><button data-act="sharedia" data-id="${x.id}">Poslat</button><button data-act="editd" data-id="${x.id}">Upravit</button><button class="del" data-act="deldia" data-id="${x.id}">Smazat</button></div></article>`).join('')||'<p class="mut">Zatím žádný zápis.</p>'}</div></div>`}
+ <div style="margin-top:20px">${t.diary.slice().sort((a,b)=>dt(b)<dt(a)?-1:dt(b)>dt(a)?1:b.ts-a.ts).map(x=>`<article class="dia"><div class="row"><h3>${dl(dt(x))}</h3>${x.by&&x.by!==S.me?`<span class="mut">${esc(x.by)}</span>`:''}${x.rating?`<span class="st" role="img" aria-label="${num(x.rating)} z 5">${'★'.repeat(Math.min(5,num(x.rating)))}</span>`:''}</div>${(x.places||[]).length?`<b>${esc(x.places.join(', '))}</b>`:''}<p>${esc(x.text)}</p>${hasC(x)?`<a class="mut" href="${mPoint(x.lat,x.lon)}" target="_blank" rel="noopener">Místo v Mapy.cz</a> `:''}<div class="row"><button data-act="sharedia" data-id="${x.id}">Poslat</button><button data-act="editd" data-id="${x.id}">Upravit</button><button class="del" data-act="deldia" data-id="${x.id}">Smazat</button></div></article>`).join('')||'<p class="mut">Zatím žádný zápis.</p>'}</div></div>`}
 
 function vRadce(){return `<div class="wrap"><h2>Rádce na cesty</h2>${TIPS.map(([c,a],i)=>`<details class="topic" data-open="r${i}"${OPEN.has('r'+i)?' open':''}><summary>${c}</summary><div class="in">${a.map(([n,b,im],j)=>`<details class="fa" data-open="r${i}-${j}"${OPEN.has(`r${i}-${j}`)?' open':''}><summary>${n}</summary><div class="in">${im?fig(im):''}${Array.isArray(b)?`<ol>${b.map(s=>`<li>${s}</li>`).join('')}</ol>`:`<p>${b}</p>`}</div></details>`).join('')}</div></details>`).join('')}
  <p style="margin-top:22px"><a class="lk" href="#nouze">První pomoc a tísňová čísla</a></p></div>`}
@@ -913,8 +987,7 @@ function vSdilet(t){const and=!IOS;
  <p class="num" style="word-break:break-all;margin:8px 0;font-weight:600">${esc(APPURL)}</p>
  <p class="mut">Naskenuj fotoaparátem druhého telefonu. Každý má v aplikaci jen svoje data, tvoje výlety se tím nesdílí.</p>
  <div class="row" style="justify-content:center"><button class="pri" data-act="shareapp">Sdílet odkaz</button><button data-act="copyapp">Kopírovat odkaz</button></div></div>
- ${S.trips.length?`<h2>Poslat výlet parťákům</h2><div class="card"><p class="mut" style="margin-top:0">Výlet <b>${esc(t.name||'Bez názvu')}</b> pošleš souborem přes WhatsApp, Messenger nebo e-mail. Parťák ho otevře v Toulání přes Nastavení → Načíst soubor${and?', na Androidu stačí soubor sdílet do Toulání':''}.</p>
- <div class="row"><button class="pri" data-act="sharetrip">Poslat výlet (soubor)</button><button data-act="sharesum">Poslat souhrn jako zprávu</button><button data-act="copysum">Kopírovat souhrn</button></div></div>`:''}
+ <h2>Výlet s parťáky</h2><div class="row" style="margin-bottom:12px">${S.trips.length?`<a class="lk pri" href="#poslat">Poslat výlet ${esc(t.name||'')}</a>`:''}<a class="lk" href="#prijem">Přijmout výlet</a></div>
  <h2>Do Toulání z jiných aplikací</h2><div class="card"><p style="margin-top:0"><b>Android:</b> v Garmin Connect, Stravě, Mapy.cz nebo ve Správci souborů klepni na <b>Sdílet</b> a vyber <b>Toulání</b>. Záznam GPX, FIT nebo TCX se přidá k naposledy otevřenému výletu do Mapy, soubor s výletem nebo zálohou se načte. Funguje po instalaci na plochu.</p>
  <p style="margin-bottom:0"><b>iPhone:</b> Apple tohle webovým aplikacím nedovoluje. Soubor ulož do Souborů a nahraj ho ve výletu na Mapě (záznam) nebo v Nastavení (výlet, záloha).</p></div>
  <h2>Instalace na plochu</h2><div class="card">${INSTALL?'<button class="pri" data-act="install" style="width:100%;min-height:48px;margin-bottom:10px">Nainstalovat Toulání</button>':''}
@@ -931,14 +1004,14 @@ async function handleShared(){if(!/[?&]shared=1/.test(location.search)||!('cache
   for(const k of keys){const r=await c.match(k);await c.delete(k);if(!r)continue;const name=decodeURIComponent(r.headers.get('X-Name')||'soubor'),blob=await r.blob(),f=new File([blob],name,{type:blob.type});
    const head=(await blob.slice(0,64).text()).trimStart();
    if(/\.(json|txt)$/i.test(name)||head.startsWith('{')){try{msg=importData(JSON.parse(await blob.text()));touch()}catch(e){msg=e.message||'Soubor nejde načíst.'}}else tracks.push(f)}
-  if(tracks.length){location.hash='mapa';render();await addRecs(tracks)}else{if(msg)location.hash='vylety';render();if(msg)toast(msg)}}catch(e){toast('Sdílený soubor nejde načíst.')}}
+  if(tracks.length){location.hash='mapa';render();await addRecs(tracks)}else{location.hash=PEND?'prijem':msg?'vylety':location.hash;render();if(msg)toast(msg)}}catch(e){toast('Sdílený soubor nejde načíst.')}}
 let AUTOADD='',VIGC='',ADDC=false;
 const OPEN=new Set(); // rozbalené sekce zůstanou rozbalené i po překreslení
 document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.open;if(k){if(e.target.open)OPEN.add(k);else OPEN.delete(k)}},true);
 let profRO=null;
 function render(){let cur=tab();if(TRIPTABS.includes(cur)&&!S.trips.length){history.replaceState(null,'','#vylety');cur='vylety'}
  if(cur==='vylety'){const n=active();if(n)S.cur=n.id}const t=T();if(cur==='vylety')FROM='';else if(TRIPTABS.includes(cur))FROM='#'+cur;
- const v={vylety:vVylety,novy:()=>vForm(),upravit:vForm,vylet:vVylet,baleni:vBaleni,katalog:vKatalog,mapa:vMapa,denik:vDenik,spoje:vSpoje,radce:vRadce,auto:vAuto,utraty:vUtraty,nouze:vNouze,nastaveni:vNast,sdilet:vSdilet}[cur](t);
+ const v={vylety:vVylety,novy:()=>vForm(),upravit:vForm,vylet:vVylet,baleni:vBaleni,katalog:vKatalog,mapa:vMapa,denik:vDenik,spoje:vSpoje,poslat:vPoslat,prijem:vPrijem,radce:vRadce,auto:vAuto,utraty:vUtraty,nouze:vNouze,nastaveni:vNast,sdilet:vSdilet}[cur](t);
  $('#root').innerHTML=head(t,cur)+nav(cur)+`<main>${v}</main><div style="height:30px"></div>`;paintSave();
  document.querySelectorAll('[data-prec]').forEach(b=>{const r=t.recs.find(x=>x.id===b.dataset.prec);b._pts=r&&r.pts});
  if(profRO){profRO.disconnect();profRO=null}const pf=document.querySelectorAll('[data-prof]');if(pf.length){profRO=new ResizeObserver(drawProfiles);pf.forEach(b=>profRO.observe(b))}
@@ -987,7 +1060,7 @@ document.addEventListener('change',async e=>{const el=e.target,t=T(),d=el.datase
  if(d.aik){P.ai[d.aik][P.ai.prov]=el.value.trim();saveP();return}
  if(el.id==='aipick'){if(!el.value)return;if(P.ai.prov==='local')P.ai.lmodel=el.value;else P.ai.models[P.ai.prov]=el.value;saveP();render();return}
  if(d.rate){S.rates[d.rate]=num(el.value)||RATES0[d.rate];touch();render();return}
- if(el.id==='impin'&&el.files[0]){try{const msg=importData(JSON.parse(await el.files[0].text()));touch();toast(msg);location.hash='vylety';render()}catch(x){toast(x.message||'Soubor nejde načíst.')}return}
+ if(el.id==='impin'&&el.files[0]){try{const msg=importData(JSON.parse(await el.files[0].text()));if(PEND){location.hash='prijem';render();return}touch();toast(msg);location.hash='vylety';render()}catch(x){toast(x.message||'Soubor nejde načíst.')}return}
  if(el.id==='ucin'){const f=el.form,file=el.files[0];el.value='';if(!file)return;let img;try{img=await photo(file)}catch(x){toast(x.msg);return}
   aiRun('uct',t.id,`Přečti účtenku na fotce. Vrať jen JSON {"castka":0,"mena":"CZK","datum":"RRRR-MM-DD","obchod":"","kategorie":"","litry":"","platba":""}. castka je celková zaplacená částka jako číslo s desetinnou tečkou. mena je jedna z ${CURS.join(', ')}. kategorie je jedna z ${COSTC.map(([n])=>n).join(', ')}. litry jen u paliva. platba je karta, hotovost, nebo prázdná. Co nejde přečíst, nech prázdné.`,{json:true,img,done:x=>{const o=parseBill(x),E=f.elements;if(!f.isConnected)throw {msg:'Formulář byl mezitím zavřený.'};E.amount.value=String(o.amount).replace('.',',');if(o.cur)E.cur.value=o.cur;if(o.date)E.date.value=o.date;if(o.name)E.name.value=o.name;if(E.cat&&[...E.cat.options].some(q=>q.value===o.cat))E.cat.value=o.cat;if(E.liters&&o.liters)E.liters.value=String(o.liters).replace('.',',');if(o.pay){E.card.checked=o.pay==='card';E.cash.checked=o.pay==='cash'}return o}});return}
  if(el.id==='recin'){await addRecs([...el.files]);return}
@@ -996,12 +1069,14 @@ document.addEventListener('change',async e=>{const el=e.target,t=T(),d=el.datase
  if(d.pt){const p=t.points.find(x=>x.id===d.pt);if(p&&el.value.trim()){p.name=el.value.trim();touch()}render();return}
  if(d.item){const i=t.items.find(x=>x.id===d.item);if(!i)return;i[d.ik]=d.ik==='packed'?el.checked:Math.max(1,parseInt(el.value)||1);touch();render();if(d.ik==='packed'&&el.checked&&t.items.every(x=>x.packed))toast('Všechno je sbaleno. Šťastnou cestu!');const f=$(`[data-item="${d.item}"][data-ik="${d.ik}"]`);f&&f.focus({preventScroll:true});return}
  if(d.rem){const x=(S.trips.find(y=>y.id===d.tid)||t).rem.find(y=>y.id===d.rem);if(x){x.done=el.checked;touch();render()}return}
+ if(d.send){sendP()[d.send]=el.checked?1:0;saveP();return}
  if(d.plan){t.plan[d.plan]=el.value;touch();return}
  if(d.day){const x=t[d.day].find(y=>y.id===d.id);if(x){x.day=el.value;touch()}return}
  if(d.addday){const [k,i]=el.value.split(':'),x=(t[k]||[]).find(y=>y.id===i);if(x){x.day=d.addday;touch();render()}return}
  if(d.chk!=null){t.chk[d.chk]=el.checked;touch();return}});
 
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,E=f.elements,t=T();
+ if(f.id==='linkf'){const m=E.link.value.match(/#t=([\w-]+)/);if(!m){toast('V textu není odkaz na výlet.');return}openLink(m[1]);return}
  if(f.id==='askf'){const q=E.q.value.trim();if(q)aiRun('dotaz',t.id,`Jsi zkušený průvodce a pomáháš s výletem.\n${aiCtx(t)}\n\nOtázka: ${q}\n\nOdpověz konkrétně podle plánu výš, nejvýš 8 vět. Když jde o bezpečnost v horách, raději doporuč opatrnější možnost. ${AIEND}`,{x:{q}});return}
  if(f.id==='legf'){const v=k=>E[k].value.trim(),o={kind:E.kind.value,from:v('from'),to:v('to'),d:v('d'),time:v('time'),arr:v('arr'),no:v('no'),note:v('note')},x=t.legs.find(y=>y.id===LEGE);if(!o.from||!o.to)return;if(o.time&&!o.d){toast('K času doplň i datum.');E.d.focus();return}
   if(x)Object.assign(x,o);else{t.legs.push({id:uid(),...o});const p=num(v('price').replace(/\s/g,''));if(p>0)t.costs.push({id:uid(),cat:o.kind==='plane'?'Letenky':'Jízdenky',name:`${o.from} → ${o.to}`,amount:p,cur:E.cur.value,payer:E.payer.value,pay:'',date:today()})}LEGE='';touch();render();toast('Spoj uložen.');return}
@@ -1032,6 +1107,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
   if(E.tocost.checked&&v.price)t.costs.push({id:uid(),cat:'Dálniční známka',name:`${CN[vc]}, ${v.type}`,amount:v.price,cur:v.cur,payer:E.payer.value,date:v.from,vig:v.id});
   touch();render();toast(`Známka platí do ${dfull(v.to)}.`);if(v.remind){const b=$(`[data-act="ics"][data-id="${v.id}"]`);b&&b.scrollIntoView({block:'center'})}return}});
 
+const sendOk=t=>{if(!S.me){toast('Nejdřív vyplň přezdívku.');focusOn('#mein');return false}meName(t);touch();return true},sentNow=t=>{t.sent=Date.now();touch();if(tab()==='poslat')render()};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b){if(e.target.id==='saveb')publish();return}
  const t=T(),a=b.dataset.act,id=b.dataset.id;
  if(a==='open'){S.cur=id;STEP='';EDITD='';RES=null;MSG='';WXT=0;touch();return}
@@ -1044,6 +1120,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  if(a==='find'){const p=t.points.find(x=>x.id===id);b.disabled=true;try{const r=(await search(p.name,t))[0];if(!r)throw {msg:'Místo se nepodařilo najít.'};p.lat=r.lat;p.lon=r.lon;touch();if(tab()==='mapa')render()}catch(x){b.disabled=false;toast(x.msg||'Nepovedlo se.')}return}
  if(a==='addres'){const r=RES[+id];addPoint(t,r);RES=null;touch();render();if(MAP)MAP.setView([r.lat,r.lon],Math.max(MAP.getZoom(),13),{animate:false});toast(`${r.name}: přidáno.`);return}
  if(a==='aix'){aiDrop();return}
+ if(a==='sendlink'||a==='copylink'){if(!sendOk(t))return;const u=APPURL+'#t='+await pack(payload(t,true));if(u.length>12000){toast('Výlet je na odkaz moc velký, pošli ho jako soubor.');return}if(a==='copylink')await copyText(u);else await shareText(t.name,`${S.me} ti posílá výlet ${t.name} do Toulání:`,u);sentNow(t);return}
+ if(a==='pendok'){toast(takePend()?'Sloučeno.':'Výlet je přidaný.');location.hash='vylet';return}
+ if(a==='pendno'){PEND=null;location.hash='vylety';return}
+ if(a==='pendcopy'){copyText(APPURL+'#t='+PEND.code);return}
+ if(a==='linkin'){try{$('#linkf').elements.link.value=await navigator.clipboard.readText()}catch(x){toast('Podrž prst v poli a zvol Vložit.')}return}
  if(a==='aiden'){aiRun('den'+id,t.id,`Jsi zkušený průvodce. Navrhni program na den ${dl(id)} ${id}.\n${aiCtx(t,id)}\n\nNapiš 4 až 8 řádků, každý začni časem (HH:MM) a pomlčkou. Zohledni délku tras, spoje, počasí a denní světlo, nech rezervu a čas na jídlo. Na konec jeden řádek „Když bude špatné počasí:“ s náhradním plánem. ${AIEND}`,{x:{d:id}});return}
  if(a==='aibal'){aiRun('baleni',t.id,`Zkontroluj seznam věcí na výlet.\n${aiCtx(t)}\nSeznam: ${t.items.map(i=>`${i.name} (${i.qty||1})`).join(', ')||'prázdný'}\nKatalog: ${S.catalog.map(c=>c.name).join('; ')}\n\nVrať jen JSON {"chybi":[{"nazev":"","kusu":1,"proc":""}],"zbytecne":[{"nazev":"","proc":""}]}. Do chybi dej nejvýš ${t.items.length?10:15} opravdu užitečných věcí podle počasí, dopravy, tras a počtu nocí. Když je věc v katalogu, použij přesně název z katalogu, jiný název jen když tam chybí. Do zbytecne jen věci přesně tak, jak jsou v seznamu. Název krátký, důvod nejvýš 8 slov, česky.`,{json:true,done:x=>parsePack(x,t)});return}
  if(a==='aipack'){const o=AIQ&&AIQ.out;if(!o)return;const g=n=>[...document.querySelectorAll(`#aib-baleni [name=${n}]:checked`)].map(e=>o[n.slice(2)][+e.value]),A=g('aiadd'),D=new Set(g('aidel').map(x=>plain(x.name)));if(!A.length&&!D.size){toast('Nejdřív něco zaškrtni.');return}A.forEach(x=>toTrip(t,toCatalog(x.name),x.qty));t.items=t.items.filter(i=>!D.has(plain(i.name)));AIQ=null;STEP='pack';touch();render();toast('Seznam je upravený.');return}
@@ -1079,7 +1160,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  else if(a==='delcost'){const c=t.costs.find(x=>x.id===id);t.costs=t.costs.filter(x=>x.id!==id);if(c&&c.vig)S.vig=S.vig.filter(v=>v.id!==c.vig)}
  else if(a==='delvig'){S.vig=S.vig.filter(v=>v.id!==id);S.trips.forEach(x=>x.costs=x.costs.filter(c=>c.vig!==id))}
  else if(a==='ics'){const v=S.vig.find(x=>x.id===id);if(v)saveFile(`znamka-${v.country}-${v.to}.ics`,ics(v),'text/calendar',true);return}
- else if(a==='dup'){const n=JSON.parse(JSON.stringify(t));Object.assign(n,{id:uid(),name:t.name+' (znovu)',from:'',to:'',costs:[],diary:[],recs:[],plan:{},legs:[],chk:{}});n.rem=n.rem.filter(x=>!x.d).map(x=>({...x,id:uid(),done:false}));[...n.points,...n.routes].forEach(x=>delete x.day);delete n.pwx;n.items.forEach(i=>{i.packed=false;i.id=uid()});delete n.status;delete n.wx;S.trips.unshift(n);S.cur=n.id;STEP='';touch();location.hash='upravit';toast('Seznam věcí a místa jsou zkopírované. Doplň termín.');return}
+ else if(a==='dup'){const n=JSON.parse(JSON.stringify(t));Object.assign(n,{id:uid(),name:t.name+' (znovu)',from:'',to:'',costs:[],diary:[],recs:[],plan:{},legs:[],chk:{},del:{},mt:{},hs:{}});delete n.sent;delete n.got;n.rem=n.rem.filter(x=>!x.d).map(x=>({...x,id:uid(),done:false}));[...n.points,...n.routes].forEach(x=>delete x.day);delete n.pwx;n.items.forEach(i=>{i.packed=false;i.id=uid()});delete n.status;delete n.wx;S.trips.unshift(n);S.cur=n.id;STEP='';touch();location.hash='upravit';toast('Seznam věcí a místa jsou zkopírované. Doplň termín.');return}
  else if(a==='deltrip'){if(!sure(b,'Opravdu smazat? Klepni znovu'))return;const k=id||t.id;S.trips=S.trips.filter(x=>x.id!==k);if(S.cur===k){S.cur=(S.trips[0]||{}).id||'';STEP=''}MENU='';touch();toast('Výlet smazán.');if(tab()==='vylety')render();else location.hash='vylety';return}
  else if(a==='menu'){MENU=MENU===id?'':id;render();focusOn(`.dots[data-id="${id}"]`);return}
  else if(a==='edittrip'){S.cur=id;STEP='';EDITD='';RES=null;MSG='';WXT=0;MENU='';touch();location.hash='upravit';return}
@@ -1099,7 +1180,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  else if(a==='locate'){b.textContent='Zjišťuji…';try{await locate()}catch(x){toast(x.msg)}render();return}
  else if(a==='copypos'){const p=P.pos;if(p)copyText(`${posTxt(p)} ${mPoint(p.lat,p.lon)}`);return}
  else if(a==='backup'||a==='backupdrive'){if(await backup(a==='backupdrive')){P.lastBk=Date.now();saveP();render()}return}
- else if(a==='sharetrip'){saveFile(`toulani-${fname(t.name)}.json`,JSON.stringify({toulani:3,trip:t}),'application/json',true);return}
+ else if(a==='sharetrip'){if(!sendOk(t))return;if(await saveFile(`toulani-${fname(t.name)}.json`,JSON.stringify(payload(t)),'application/json',true))sentNow(t);return}
  else if(a==='copysum'){copyText(tripSummary(t));return}
  else if(a==='sharesum'){shareText(t.name||'Výlet',tripSummary(t));return}
  else if(a==='shareapp'){shareText('Toulání','Toulání, parťák na výlety autem do hor. Funguje i bez signálu.',APPURL);return}
@@ -1109,7 +1190,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  else if(a==='aitest'){const m=$('#aitm');m.textContent='Zkouším…';try{const r=await ai('Odpověz jedním slovem: Ahoj');m.textContent='Funguje: '+r.trim().slice(0,40)}catch(x){m.textContent=x.msg||'Nefunguje.'}PASTE=null;return}
  else return;
  touch();render()});
-window.addEventListener('hashchange',()=>{AUTOADD='';ADDC=false;EDIT='';PCAT='';MENU='';DAY='';LEGE='';if(AIQ&&!AIQ.busy&&['novy','uct','denik'].includes(AIQ.k))AIQ=null;if(tab()!=='mapa')ADDDAY='';render();scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{grab();if(tab()!=='prijem'){PEND=null;PERR=''}AUTOADD='';ADDC=false;EDIT='';PCAT='';MENU='';DAY='';LEGE='';if(AIQ&&!AIQ.busy&&['novy','uct','denik'].includes(AIQ.k))AIQ=null;if(tab()!=='mapa')ADDDAY='';render();scrollTo(0,0)});
 /* samokontrola převodu starých dat, běží jen při vývoji */
 if(location.hostname==='127.0.0.1'){const m=migrate({v:2,cats:[...OLDCATS,'Kolo'],trips:[{id:'a',name:'Test',from:'2026-05-01',to:'2026-05-02',items:[{id:'i',name:'Ešus',cat:'Kuchyně a jídlo'},{id:'j',name:'Pumpička',cat:'Kolo'}],days:{'2026-05-01':{plan:'Sněžka',stops:[{name:'Pec',lat:50.69,lon:15.73,km:''}]}}},{id:'b',name:'Nový výlet'}]}),x=m.trips[0];
  console.assert(m.trips.length===1&&x.items[0].cat==='Vaření'&&m.cats.includes('Kolo')&&m.catalog.some(c=>c.name==='Pumpička')&&x.points[0].lat===50.69&&/Sněžka/.test(x.notes)&&!x.days&&JSON.stringify(migrate(JSON.parse(JSON.stringify(m))))===JSON.stringify(m),'migrace v2 → v3',m)}
@@ -1123,7 +1204,13 @@ if(location.hostname==='127.0.0.1'){const t={items:[{id:'a',name:'Deštník'}]},
  console.assert(q.add.map(x=>x.name+x.qty).join()==='Čelovka2'&&q.del.length===1&&v.to==='2027-02-05'&&v.trans.join()==='train'&&!v.country&&!v.rem.length&&u.amount===1250.5&&u.cur==='EUR'&&!u.date&&!u.cat,'odpovědi AI',q,v,u);
  const m=migrate({v:3,dd:1,cats:CATS.slice(),catalog:[],trips:[{id:'t',name:'T'},{id:'u',name:'U',trans:['plane','x'],legs:[{kind:'plane',from:'A',to:'B',d:'zle'},{kind:'x'}]}]});console.assert(m.trips[0].trans.join()==='car'&&m.trips[1].trans.join()==='plane'&&m.trips[1].legs.length===1&&!m.trips[1].legs[0].d,'doprava',m);
  console.assert(/TRIGGER:-PT3H/.test(remIcs({id:'a',text:'x',d:'2027-01-02',time:'07:00'},'PT3H')),'spoj do kalendáře')}
-render();handleShared();
+snapAll();
+if(location.hostname==='127.0.0.1'){const J=x=>JSON.parse(JSON.stringify(x)),all=PARTS.map(x=>x[0]),mk=()=>migrate({v:4,dd:1,trips:[{id:'samokontrola',name:'T',from:'2027-02-01',to:'2027-02-03',items:[{id:'i1',name:'Batoh'}],points:[{id:'p1',name:'A'},{id:'p2',name:'B'}],plan:{'2027-02-01':'x'},notes:'n'}]}).trips[0],a=mk(),b=mk();
+ SNAP.set('samokontrola',sig(a));a.points=a.points.filter(p=>p.id!=='p1');a.costs.push({id:'c1',cat:'Jídlo',amount:5});a.plan['2027-02-01']='xA';stamp(a);SNAP.set('samokontrola',sig(b));b.points[1].name='B2';b.points.push({id:'p3',name:'C'});b.plan['2027-02-01']='xB';b.notes='';b.items=[{id:'i2',name:'batoh'},{id:'i3',name:'Lano'}];stamp(b);
+ const m=mergeTrip(a,J(b),all,'Petr').t,z=mergeTrip(J(b),J(m),all,'Dan').t,again=mergeTrip(m,J(z),all,'Petr');
+ console.assert(m.points.map(p=>p.name).join()==='B2,C'&&m.costs.length===1&&m.notes===''&&/xA[\s\S]*Petr: xB/.test(m.plan['2027-02-01'])&&m.items.map(i=>i.name).join()==='Batoh,Lano','sloučení',m);
+ console.assert(z.points.map(p=>p.name).join()==='B2,C'&&z.costs.length===1&&z.plan['2027-02-01']===m.plan['2027-02-01']&&!again.log.length,'sloučení zpátky',z,again.log);SNAP.delete('samokontrola')}
+grab();render();handleShared();
 }
 </script>
 </body>

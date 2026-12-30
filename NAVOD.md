@@ -31,7 +31,12 @@ Aplikace pak funguje i **bez signálu**. Internet potřebuje jen počasí, mapa,
 
 ## Sdílení (Nastavení → Sdílet a nainstalovat)
 - **QR kód a odkaz** na aplikaci pro parťáky. Každý má v aplikaci jen svoje data.
-- **Poslat výlet** souborem (WhatsApp, e-mail…). Parťák ho načte přes Nastavení → Načíst soubor.
+- **Poslat výlet:** ve výletu **Přehled → Poslat parťákům**. Vybereš, jestli přidat balení, útraty, připomínky a deník. Kontakt v nouzi se neposílá.
+  - **Odkaz** (WhatsApp, zpráva): celý výlet je v něm, nikam se neukládá. Přečte ho každý, kdo odkaz má. Záznamy z hodinek jdou bez čáry na mapě.
+  - **Soubor** (LocalSend, AirDrop, Quick Share, sdílená složka na Google Disku): funguje i bez internetu a obsahuje i celé záznamy tras.
+- **Přijmout výlet:** otevři odkaz, nebo ho vlož přes **Nový výlet → Mám výlet od parťáka**. Tam načteš i soubor. Na iPhonu odkaz vždy zkopíruj a vlož do Toulání na ploše, v Safari jsou data oddělená.
+- **Slučování:** když výlet už máš, uvidíš nejdřív, co se změní, a pak to potvrdíš. Když oba změníte stejné místo nebo výdaj, platí novější úprava. U poznámek a programu dne zůstanou oba texty. Balení má každý svoje, cizí věci se jen přidají.
+- Změny se nepřenášejí samy. Po úpravách si výlet pošlete znovu. Všichni musí mít aktuální verzi Toulání.
 - **Android:** z Garmin Connect, Stravy, Mapy.cz nebo Správce souborů jde soubor GPX/FIT/TCX nebo výlet poslat přes **Sdílet → Toulání**. iPhone tohle webovým aplikacím nedovoluje, soubor tam nahraj ve výletu na Mapě nebo v Nastavení.
 
 ## 3. Data a zálohy
