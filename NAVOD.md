@@ -21,7 +21,7 @@ Aplikace pak funguje i **bez signálu**. Internet potřebuje jen počasí, mapa,
 ## Jak se používá
 1. **Výlety → Nový výlet**: cíl, termín, čím se jede a kdo jede. Podle dopravy (auto, vlak, autobus, letadlo, jde i víc najednou) se ukáže jen to, co potřebuješ: *Auto a známky*, nebo *Jízdenky a spoje*. Změníš ji v úpravě výletu. Upravit nebo smazat výlet jde přes tři tečky na směrovce. Každý výlet má vlastní balení, místa, deník i útraty.
 2. **Balení**: v kroku *Vybrat věci* klepni v katalogu na to, co potřebuješ. Novou věc napiš do hledání, zvol kategorii a zůstane uložená i pro příště. V kroku *Zabalit* odškrtávej, tlačítky − a + nastav počet kusů a kdykoli něco přidej.
-3. **Mapa**: místo najdi v hledání, klepni do mapy nebo přidej svou polohu. Trasa se spočítá autem i pěšky.
+3. **Mapa**: místo najdi v hledání, klepni do mapy nebo přidej svou polohu. Trasa se spočítá autem i pěšky. Zaškrtni **Okruh**, když se vracíš na start: zadáš jen start a místa, přes která jdeš. S jedním místem je to cesta tam a zpět. Průchozí místa jdou přidat i do běžné trasy. Nebo dej **Naklepat okruh** a místa jen postupně naklepej do mapy. U pěších tras vidíš převýšení a čas, který počítá s kopci, ale ne s přestávkami. Když u trasy v programu dne vyplníš **Vyrážíme**, uvidíš, kdy se vrátíš a jestli to stihneš do západu slunce.
    U místa i trasy vyber den, nebo použij ve výletu *Přidat z mapy*.
    **Dnes**: v termínu výletu se na úvodu ukáže, kam se dnes jde, délka tras, počasí v místech, program a připomínky. Dny naplánuješ dopředu v Přehledu výletu.
    **Nezapomeň**: vlastní připomínky, den a čas jsou nepovinné. Aplikace sama nezazvoní, když je zavřená, proto je tlačítko *Do kalendáře*.
