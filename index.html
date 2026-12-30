@@ -413,9 +413,11 @@ async function loadModels(prov){const j=await aiFetch(prov,prov==='anthropic'?'/
 let PASTE=null;
 async function ai(prompt,{json=false,onText}={}){const a=P.ai,prov=a.prov;
  if(prov==='gemini'){if(!a.gkey)throw {msg:'Doplň v Nastavení klíč ke Gemini (zdarma z aistudio.google.com).'};
-  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(a.gmodel||'gemini-flash-latest')}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':a.gkey},
+  /* přetížený model (500, 503) zastoupí lehčí, taky bezplatný */
+  const ask=m=>fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':a.gkey},
    body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:json?{responseMimeType:'application/json'}:{}})}).catch(()=>{throw {msg:IN_CLAUDE?'V náhledu na claude.ai nejde volat Gemini. Funguje v nainstalované aplikaci.':'Gemini je nedostupné. Jsi připojený k internetu?'}});
-  const j=await r.json().catch(()=>({}));if(!r.ok)throw {msg:r.status===429?gemLimit(j):'Gemini vrátilo chybu: '+((j.error&&j.error.message)||r.status)};
+  const lite='gemini-flash-lite-latest',main=a.gmodel||'gemini-flash-latest';let r=await ask(main);if(r.status>=500&&main!==lite)r=await ask(lite);
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw {msg:r.status===429?gemLimit(j):r.status>=500?'Gemini je teď přetížené na straně Googlu. Klíč ani limit za to nemůžou, zkus to za pár minut.':'Gemini vrátilo chybu: '+((j.error&&j.error.message)||r.status)};
   return ((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('')}
  if(prov==='anthropic'){const model=a.models.anthropic||AIS.anthropic.m,big=/^claude-(opus-5|fable-5|sonnet-5-)/.test(model);
   const j=await aiFetch(prov,'/messages',{model,max_tokens:16000,messages:[{role:'user',content:prompt}],...(big?{output_config:{effort:'low'},fallbacks:'default'}:{})});
@@ -839,7 +841,7 @@ function vNast(){const a=P.ai;
  ${AIS[a.prov]?`<p class="mut">${AIS[a.prov].i} Klíč si vytvoříš na <a href="${AIS[a.prov].w}" target="_blank" rel="noopener">${AIS[a.prov].w.replace('https://','')}</a>. Zůstává jen v tomto telefonu a do záloh se neukládá.</p>
   <div class="grid"><label class="f">API klíč<input data-aik="keys" type="password" value="${esc(a.keys[a.prov]||'')}" autocomplete="off"></label><label class="f">Model<input data-aik="models" value="${esc(a.models[a.prov]||AIS[a.prov].m)}" placeholder="Načti modely" autocapitalize="off" autocorrect="off"></label></div>`:''}
  ${a.prov==='gemini'?`<p class="mut">Bezplatný klíč získáš na <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> (přihlášení Google účtem, bez platební karty). Klíč zůstává jen v tomto telefonu a nikam se nezálohuje.</p>
-  <div class="grid"><label class="f">API klíč<input id="gkey" type="password" value="${esc(a.gkey)}" autocomplete="off"></label><label class="f">Model<input id="gmodel" value="${esc(a.gmodel)}"></label></div>`:''}
+  <div class="grid"><label class="f">API klíč<input id="gkey" type="password" value="${esc(a.gkey)}" autocomplete="off"></label><label class="f">Model<input id="gmodel" value="${esc(a.gmodel)}" placeholder="gemini-flash-latest" autocapitalize="off" autocorrect="off"></label></div>`:''}
  ${a.prov==='local'?`<p class="mut">Jakákoli AI s rozhraním jako OpenAI: LM Studio nebo Ollama v počítači, server v telefonu, nebo jiná služba na internetu. Adresa musí začínat https, nebo být localhost na stejném zařízení, a server musí povolit volání z webu (v LM Studiu Enable CORS, v Ollamě OLLAMA_ORIGINS=*). Na iPhonu localhost většinou nejde.</p>
   <div class="grid"><label class="f">Adresa<input id="lurl" value="${esc(a.lurl)}" inputmode="url"></label><label class="f">Model<input id="lmodel" value="${esc(a.lmodel)}"></label><label class="f">Klíč, pokud je potřeba<input id="lkey" type="password" value="${esc(a.lkey||'')}" autocomplete="off"></label></div>`:''}
  ${AIS[a.prov]||a.prov==='local'?`<div class="row" style="margin-top:10px">${MODELS[a.prov]?`<label class="f" style="flex:1">Vyber model<select id="aipick"><option value="">${MODELS[a.prov].length?'Vyber ze seznamu':'Žádný model nenalezen'}</option>${MODELS[a.prov].map(m=>`<option>${esc(m)}</option>`).join('')}</select></label>`:'<button data-act="aimodels">Načíst modely</button>'}</div>`:''}

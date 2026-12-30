@@ -1,5 +1,5 @@
 ﻿// Toulání – offline: aplikace se uloží do telefonu, počasí a mapy jdou z internetu.
-const V = 'toulani-v7';
+const V = 'toulani-v8';
 const SHARE = 'toulani-share';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './vendor/qrcode.mjs', './vendor/leaflet/leaflet.js', './vendor/leaflet/leaflet.css', './vendor/leaflet/images/layers.png', './vendor/leaflet/images/layers-2x.png',
   ...['kpr.jpg', 'kpr2.png', 'poloha.jpg', 'krev.jpg', 'kotnik.png', 'puchyr.png', 'zima.jpg', 'uzeh.jpg', 'klis.jpg', 'klis2.png', 'zmije.jpg', 'signal.jpg', 'kolo.jpg'].map(f => './img/' + f)];
