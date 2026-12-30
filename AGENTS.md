@@ -16,7 +16,8 @@ Czech-language PWA for car trips to the mountains. Owner speaks Czech: write all
 - Trip: `{id,name,place,country,lat,lon,from,to,people,crew[],items[],points[{name,lat,lon,note}],routes[{mode,from,to,km,min,pts}],recs[],diary[{date,text,rating,places[]}],costs[],notes,wx,chk{}}`. Past trips are derived from the date (`past()`).
 - Cost: `{id,cat,name,amount,cur,payer,pay:'card'|'cash',date,liters?,vig?}`; amounts converted to CZK by `S.rates`.
 - Views: global `vVylety, vForm, vKatalog, vRadce, vNouze, vNast, vSdilet`; inside a trip `vVylet, vBaleni, vMapa, vDenik, vUtraty, vAuto` (`TRIPTABS`), routed by `location.hash`. `render()` rebuilds the page; the Leaflet element is kept and re-inserted. Events are delegated (`data-act` clicks, `data-*` change handlers).
-- AI: `ai(prompt)` → Gemini REST (`generativelanguage.googleapis.com`), OpenAI-compatible local server (`/chat/completions`), Claude (artifact only) or "copy" mode (user pastes answer back).
+- AI: `ai(prompt)` → Gemini REST, Claude Messages API (`anthropic`), OpenAI-compatible services in `AIS` and a custom server (`local`), Claude in the artifact preview (`claude`), or "copy" mode (user passes the prompt to a phone app such as Bionic). Keys live in `P.ai.keys`, never in `S`.
+- Packing: `dedupe()`/`ALIAS` run once per data set (`S.dd`); `mergeItem()` merges catalogue items in all trips.
 - Weather and town suggestions: Open-Meteo. Place search: Nominatim (max 1 request/s, no autocomplete – their policy). Routes: OSRM on routing.openstreetmap.de. Tiles: OSM, OpenTopoMap, waymarkedtrails. All free, no keys. Links to Mapy.cz via `mapy.com/fnc/v1`.
 - Track import: `parseGPX`, `parseTCX`, `parseFIT` (minimal binary FIT reader: record + session messages).
 

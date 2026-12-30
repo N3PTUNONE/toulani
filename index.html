@@ -75,6 +75,7 @@ nav.tabs a.sos:not(.on){color:var(--redt)}
 .sign .sd{font:700 20px/1 "Barlow Condensed",sans-serif;text-align:right;max-width:5.2em}
 .sign.back{background:#d9d4c0;padding:10px 16px 10px 40px;min-height:62px;clip-path:polygon(26px 0,100% 0,100% 100%,26px 100%,0 50%)}
 .sign.back .sn b{font-size:21px}.sign.back:active{transform:translateX(-4px)}
+.sw{position:relative}.sw .sign{padding-right:76px}.sw.bk .sign{padding-right:54px}.dots{position:absolute;top:0;right:28px;width:44px;height:74px;padding:0;border:0;background:none;color:var(--signink)}.sw.bk .dots{right:4px;height:62px}.dots svg{width:22px;height:22px;display:block;margin:auto}.menu{position:relative;margin:-4px 0 16px;padding:10px;background:var(--card);border-radius:8px}.menu button{flex:1;background:var(--bg)}.del{color:var(--redt)}
 .sign.new{background:var(--deep);color:#fff}.sign .big2{width:24px;text-align:center}
 .lst{border-top:1px solid var(--line);margin-bottom:12px}
 .go{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 2px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
@@ -96,11 +97,12 @@ nav.tabs a.sos:not(.on){color:var(--redt)}
 .chip.on{background:var(--sign);color:var(--signink);border-color:var(--sign);font-weight:600}.chip.on.pk::before{content:"✓"}
 .newi{border:2px dashed var(--deep2);border-radius:10px;padding:12px;margin-top:10px}
 .stick{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:3;width:100%;min-height:54px;margin-top:18px;font:700 22px/1 "Barlow Condensed",sans-serif;box-shadow:0 0 0 6px var(--bg)}
-.it{display:grid;grid-template-columns:1fr 52px 44px;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.it{display:grid;grid-template-columns:1fr auto 36px;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
 .it label{display:flex;align-items:center;gap:12px;min-height:50px;cursor:pointer;font-size:17px;overflow-wrap:anywhere}
 .it input[type=checkbox]{width:26px;height:26px;min-height:0;flex:none;accent-color:var(--ok);margin:0}
 .it.done label span{text-decoration:line-through;color:var(--mut)}
-.it input.q{text-align:center;padding:4px;border-color:transparent;background:var(--card)}
+.qt{display:grid;grid-template-columns:44px 36px 44px;background:var(--card);border-radius:8px}.qt button{border:0;padding:0;font-size:22px;background:none}.qt button:disabled{opacity:.3}.it .x{min-width:36px}
+.it input.q{text-align:center;padding:0;border:0;background:none;font-weight:700;appearance:textfield;-moz-appearance:textfield}.it input.q::-webkit-inner-spin-button{appearance:none;margin:0}
 .x{border:0;background:none;color:var(--mut);font-size:24px;padding:0;min-width:44px;min-height:44px}
 .lmap{height:100%;background:var(--card)}#mapslot{height:min(56vh,460px);isolation:isolate;border-radius:10px;overflow:hidden;background:var(--card);display:grid}
 .lmap .pin{display:grid;place-items:center;width:30px!important;height:30px!important;margin:-15px 0 0 -15px!important;border-radius:50% 50% 50% 0;transform-origin:50% 50%;background:var(--red);color:#fff;border:2px solid #fff;font:700 14px/1 Barlow,sans-serif}.lmap .pin.dst{background:var(--sign);color:var(--signink);border-color:var(--signink)}
@@ -222,7 +224,7 @@ const LOGO='<svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" heig
 /* ================= state ================= */
 const PK='toulani-prefs';
 let P={};try{P=JSON.parse(localStorage.getItem(PK)||'{}')||{}}catch(e){}
-P.ai=P.ai||{prov:'copy',gkey:'',gmodel:'gemini-flash-latest',lurl:'http://localhost:11434/v1',lmodel:'llama3.2'};
+P.ai=P.ai||{prov:'copy',gkey:'',gmodel:'gemini-flash-latest',lurl:'http://localhost:11434/v1',lmodel:'llama3.2'};P.ai.keys=P.ai.keys||{};P.ai.models=P.ai.models||{};
 function saveP(){try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}}
 if(P.hc)document.documentElement.dataset.hc='1';
 function hav(a,b){const R=6371,r=x=>x*Math.PI/180,dLa=r(b.lat-a.lat),dLo=r(b.lon-a.lon);const h=Math.sin(dLa/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
@@ -233,9 +235,14 @@ function guessCat(n){n=low(n)+' ';if(KNOWN[n.trim()])return KNOWN[n.trim()];for(
 const seed=()=>CATS.flatMap(cat=>CATALOG[cat].map(name=>({id:uid(),name,cat})));
 function newTrip(name,place){const l=(S&&S.trips[0])||{};
  return {id:uid(),name,place,country:'CZ',from:'',to:'',people:1,car:l.car||'fabia',km:'',cons:l.cons??5.7,fuel:'',items:[],costs:[],points:[],routes:[],diary:[],recs:[],notes:'',ice:l.ice||'',iceTel:l.iceTel||'',route:'',crew:[],chk:{}}}
-function defState(){return {v:3,updated:0,cats:CATS.slice(),catalog:seed(),trips:[],cur:'',me:'',tpl:[],vig:[],rates:{...RATES0}}}
+function defState(){return {v:3,updated:0,cats:CATS.slice(),catalog:seed(),dd:1,trips:[],cur:'',me:'',tpl:[],vig:[],rates:{...RATES0}}}
 /* v2 → v3: dny se zastávkami se mění na body, poznámky a záznamy; kategorie dostaly nové názvy */
 const OLDCATS=['Oblečení','Obuv','Spaní','Kuchyně a jídlo','Hygiena','Lékárnička','Elektronika','Navigace a doklady','Auto','Ostatní'];
+/* názvy ze starší verze, které jsou v katalogu znovu pod novým jménem */
+const ALIAS={'fleece nebo mikina':['Mikina, fleece'],'turistické kalhoty':['Kalhoty'],'pláštěnka nebo nepromokavá bunda':['Nepromokavá bunda'],'obal na batoh proti dešti':['Obal na batoh'],'čepice a rukavice':['Čepice','Rukavice'],'termoska s čajem':['Termoska'],'kšiltovka nebo klobouk':['Kšiltovka'],'svačina a tyčinky':['Svačina','Tyčinky a oříšky'],'powerbanka a kabel':['Powerbanka','Kabely'],'doklady a průkaz pojištěnce':['Občanka nebo pas','Průkaz pojištěnce'],'přezůvky na chatu':['Přezůvky'],'spací vložka':['Vložka do spacáku'],'vařič a kartuše':['Vařič','Plynová kartuše'],'ešus a lžíce':['Ešus nebo hrnec','Příbory'],'zimní výbava do auta, škrabka':['Škrabka a smetáček']};
+const plain=s=>low(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'');
+/* rozepíše staré názvy a nechá každou věc jen jednou; sbaleno zůstane, jen když bylo sbalené všechno */
+function dedupe(a){const m=new Map();a.flatMap(i=>(ALIAS[low(i.name)]||[]).length?ALIAS[low(i.name)].map((name,k)=>({...i,id:k?uid():i.id,name,cat:KNOWN[low(name)]})):[i]).forEach(i=>{const k=plain(i.name)||i.id,o=m.get(k);if(!o){m.set(k,i);return}if(i.qty||o.qty)o.qty=Math.max(num(o.qty)||1,num(i.qty)||1);if('packed' in o)o.packed=!!(o.packed&&i.packed)});return [...m.values()]}
 const newCat=(c,n)=>c==='Kuchyně a jídlo'?(guessCat(n)==='Vaření'?'Vaření':'Jídlo a pití'):({'Lékárnička':'Léky','Navigace a doklady':'Doklady a peníze'})[c]||c||'Ostatní';
 const rows=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object').map(x=>({...x,id:/^[\w-]+$/.test(x.id)?x.id:uid()}));
 function migrate(s){const old=!(s.v>=3),fixI=a=>rows(a).map(i=>({...i,name:String(i.name??''),cat:old?newCat(i.cat,i.name):i.cat||'Ostatní'}));
@@ -251,6 +258,7 @@ function migrate(s){const old=!(s.v>=3),fixI=a=>rows(a).map(i=>({...i,name:Strin
  s.tpl=rows(s.tpl).map(x=>({...x,items:fixI(x.items)}));s.vig=rows(s.vig);s.rates={...RATES0,...(s.rates||{})};s.me=s.me||'';
  s.cats=(Array.isArray(s.cats)?s.cats:[]).filter(c=>typeof c==='string');if(old||!s.cats.length)s.cats=[...CATS.slice(0,-1),...s.cats.filter(c=>!OLDCATS.includes(c)&&!CATS.includes(c)),'Ostatní'];
  s.catalog=Array.isArray(s.catalog)?fixI(s.catalog):seed();
+ if(!s.dd){[...s.trips,...s.tpl].forEach(t=>t.items=dedupe(t.items));s.catalog=dedupe(s.catalog);s.dd=1}
  const have=new Set(s.catalog.map(c=>low(c.name)));[...s.trips,...s.tpl].forEach(t=>t.items.forEach(i=>{if(!s.cats.includes(i.cat))s.cats.splice(-1,0,i.cat);if(i.name&&!have.has(low(i.name))){have.add(low(i.name));s.catalog.push({id:uid(),name:i.name,cat:i.cat})}}));
  if(!s.trips.some(t=>t.id===s.cur))s.cur=(s.trips[0]||{}).id||'';s.v=3;return s}
 let S=null;try{S=JSON.parse(document.getElementById('st').textContent)}catch(e){}
@@ -381,23 +389,43 @@ function vigEnd(from,opt,custom){const d=pd(from);if(!d)return '';let e=new Date
  else if(opt==='y131'){e=new Date(d.getFullYear()+(d.getMonth()===11?2:1),0,31)}return ds(e)}
 const daysTo=s=>Math.round((pd(s)-pd(today()))/864e5);
 
-/* ================= AI: Gemini zdarma, lokální AI, nebo zkopírovat ================= */
+/* ================= AI: služby s vlastním klíčem, lokální AI, nebo zkopírovat ================= */
+const AIS={openrouter:{n:'OpenRouter',u:'https://openrouter.ai/api/v1',w:'https://openrouter.ai/settings/keys',m:'openrouter/free',i:'Jeden klíč pro spoustu modelů. Modely s koncovkou :free jsou zdarma, nejvýš 50 dotazů denně. Ostatní modely se platí.'},
+groq:{n:'Groq',u:'https://api.groq.com/openai/v1',w:'https://console.groq.com/keys',m:'',i:'Bezplatný účet s limitem dotazů, bez platební karty.'},
+anthropic:{n:'Claude',u:'https://api.anthropic.com/v1',w:'https://platform.claude.com/settings/keys',m:'claude-opus-5-6',i:'Placené podle použití z kreditu na platform.claude.com. Předplatné aplikace Claude je něco jiného. Levnější modely najdeš přes Načíst modely.'},
+openai:{n:'ChatGPT (OpenAI)',u:'https://api.openai.com/v1',w:'https://platform.openai.com/api-keys',m:'',i:'Placené podle použití z kreditu na platform.openai.com. Předplatné ChatGPT je něco jiného.'},
+deepseek:{n:'DeepSeek',u:'https://api.deepseek.com',w:'https://platform.deepseek.com/api_keys',m:'',i:'Placené podle použití z předplaceného kreditu.'}};
+const aiName=k=>AIS[k]?AIS[k].n:({gemini:'Gemini',local:'vlastní AI',claude:'Claude',copy:'dotaz předáš své AI'})[k];
+/* společné volání: adresa, klíč, chyby česky */
+async function aiFetch(prov,path,body){const a=P.ai,x=AIS[prov],key=x?a.keys[prov]:a.lkey,base=(x?x.u:a.lurl||'').replace(/\/$/,''),n=aiName(prov);if(x&&!key)throw {msg:`Doplň v Nastavení klíč pro ${n}.`};
+ const h=prov==='anthropic'?{'x-api-key':key,'anthropic-version':'2026-10-21','anthropic-dangerous-direct-browser-access':'true',...(body&&body.fallbacks?{'anthropic-beta':'server-side-fallback-2026-07-01'}:{})}:key?{authorization:'Bearer '+key}:{};if(body)h['content-type']='application/json';
+ const r=await fetch(base+path,{method:body?'POST':'GET',headers:h,...(body?{body:JSON.stringify(body)}:{})}).catch(()=>{throw {msg:x?`${n} je nedostupné. Jsi připojený k internetu?`:`Vlastní AI neodpovídá na adrese ${base}. Musí běžet, povolit volání z webu (CORS) a mít adresu https, nebo localhost na stejném zařízení.`}});
+ const j=await r.json().catch(()=>({}));if(r.ok)return j;const m=(j.error&&(j.error.message||j.error))||j.message||r.status;
+ throw {msg:r.status===401||r.status===403?`${n} klíč odmítlo. Zkontroluj ho v Nastavení.`:r.status===429?`${n}: vyčerpaný limit dotazů nebo kredit. Zkus to později.`:r.status===402?`${n}: na účtu není kredit.`:`${n} vrátilo chybu: ${String(typeof m==='object'?r.status:m).slice(0,200)}`}}
+/* Google v chybě 429 píše, který limit došel; 0 znamená, že model v bezplatné verzi není */
+function gemLimit(j){const v=((j.error&&j.error.details)||[]).flatMap(d=>d.violations||[]),q=v.map(x=>x.quotaId||'').join(' '),z=v.some(x=>String(x.quotaValue)==='0')||/limit: 0\b/.test((j.error&&j.error.message)||'');
+ return z?'Tenhle model Gemini není v bezplatné verzi. Zkus v Nastavení model gemini-flash-lite-latest.':/PerDay/.test(q)?`Dnešní bezplatný limit Gemini je vyčerpaný${v[0].quotaValue?` (${v[0].quotaValue} za den)`:''}. Obnoví se ráno kolem deváté. Limit je společný pro všechno, co používá stejný projekt Google.`:/PerMinute/.test(q)?'Moc dotazů na Gemini za minutu. Počkej chvíli a zkus to znovu.':'Vyčerpaný bezplatný limit Gemini, zkus to později.'}
+let MODELS={};
+async function loadModels(prov){const j=await aiFetch(prov,prov==='anthropic'?'/models?limit=100':'/models');
+ return (Array.isArray(j.data)?j.data:[]).map(m=>String(m.id)).filter(m=>!/whisper|tts|embed|image|audio|moderation|guard|dall|realtime|transcri|sora|orpheus/i.test(m)&&(prov!=='openrouter'||/:free$|^openrouter\/free$/.test(m))).sort()}
 let PASTE=null;
 async function ai(prompt,{json=false,onText}={}){const a=P.ai,prov=a.prov;
  if(prov==='gemini'){if(!a.gkey)throw {msg:'Doplň v Nastavení klíč ke Gemini (zdarma z aistudio.google.com).'};
   const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(a.gmodel||'gemini-flash-latest')}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':a.gkey},
    body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:json?{responseMimeType:'application/json'}:{}})}).catch(()=>{throw {msg:IN_CLAUDE?'V náhledu na claude.ai nejde volat Gemini. Funguje v nainstalované aplikaci.':'Gemini je nedostupné. Jsi připojený k internetu?'}});
-  const j=await r.json().catch(()=>({}));if(!r.ok)throw {msg:r.status===429?'Vyčerpaný bezplatný limit Gemini, zkus to později.':'Gemini vrátilo chybu: '+((j.error&&j.error.message)||r.status)};
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw {msg:r.status===429?gemLimit(j):'Gemini vrátilo chybu: '+((j.error&&j.error.message)||r.status)};
   return ((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('')}
- if(prov==='local'){const r=await fetch(a.lurl.replace(/\/$/,'')+'/chat/completions',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({model:a.lmodel,messages:[{role:'user',content:prompt}],stream:false})})
-   .catch(()=>{throw {msg:'Lokální AI neodpovídá. Běží na adrese '+a.lurl+'? Z webu na https jde jen adresa localhost na tomtéž počítači.'}});
-  const j=await r.json().catch(()=>({}));if(!r.ok)throw {msg:'Lokální AI vrátila chybu '+r.status};return j.choices?.[0]?.message?.content||''}
+ if(prov==='anthropic'){const model=a.models.anthropic||AIS.anthropic.m,big=/^claude-(opus-5|fable-5|sonnet-5-)/.test(model);
+  const j=await aiFetch(prov,'/messages',{model,max_tokens:16000,messages:[{role:'user',content:prompt}],...(big?{output_config:{effort:'low'},fallbacks:'default'}:{})});
+  if(j.stop_reason==='refusal')throw {msg:'Claude na tenhle dotaz neodpověděl.'};return (j.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('')}
+ if(AIS[prov]||prov==='local'){const model=prov==='local'?a.lmodel:a.models[prov]||AIS[prov].m;if(!model)throw {msg:'V Nastavení klepni na Načíst modely a jeden vyber.'};
+  const j=await aiFetch(prov,'/chat/completions',{model,messages:[{role:'user',content:prompt}],stream:false});return j.choices?.[0]?.message?.content||''}
  if(prov==='claude'){if(!SAMPLE)throw {msg:'Claude je k dispozici jen v náhledu na claude.ai.'};
   if(json)return JSON.stringify(await SAMPLE.json(prompt,{modelTier:'default'}));const r=await SAMPLE(prompt,{modelTier:'default',onText:onText?({text})=>onText(text):undefined});return r.text}
  return new Promise((res,rej)=>{PASTE={prompt,res,rej};render();setTimeout(()=>{const e=$('#pastebox');e&&e.scrollIntoView({block:'center'})},50)})}
-function pasteBox(){if(!PASTE)return '';return `<div class="card paste" id="pastebox"><b>Zeptej se své AI</b><p class="mut" style="margin:4px 0 8px">1. Zkopíruj dotaz. 2. Vlož ho do PocketPal, Gemini nebo jiné AI. 3. Odpověď vlož sem.</p>
- <textarea readonly rows="4" id="pq">${esc(PASTE.prompt)}</textarea><div class="row" style="margin:8px 0"><button data-act="copyq">Zkopírovat dotaz</button><a class="lk" href="https://gemini.google.com/app" target="_blank" rel="noopener">Otevřít Gemini</a></div>
- <textarea id="pa" rows="5" placeholder="Sem vlož odpověď"></textarea><div class="row" style="margin-top:8px"><button class="pri" data-act="pasteok">Použít odpověď</button><button data-act="pastex">Zrušit</button></div></div>`}
+function pasteBox(){if(!PASTE)return '';return `<div class="card paste" id="pastebox"><b>Zeptej se své AI</b><p class="mut" style="margin:4px 0 8px">1. Zkopíruj dotaz nebo ho pošli do aplikace. 2. Vlož ho do Bionic, PocketPal, Gemini nebo jiné AI. 3. Odpověď zkopíruj a vlož sem.</p>
+ <textarea readonly rows="4" id="pq">${esc(PASTE.prompt)}</textarea><div class="row" style="margin:8px 0"><button class="pri" data-act="copyq">Zkopírovat dotaz</button>${navigator.share?'<button data-act="shareq">Poslat do aplikace</button>':''}<a class="lk" href="https://gemini.google.com/app" target="_blank" rel="noopener">Otevřít Gemini</a></div>
+ <textarea id="pa" rows="5" aria-label="Odpověď AI" placeholder="Sem vlož odpověď"></textarea><div class="row" style="margin-top:8px"><button data-act="pastein">Vložit ze schránky</button><button class="pri" data-act="pasteok">Použít odpověď</button><button data-act="pastex">Zrušit</button></div></div>`}
 const jparse=s=>{const m=String(s).match(/\[[\s\S]*\]|\{[\s\S]*\}/);return JSON.parse(m?m[0]:s)};
 
 function locate(){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej({msg:'Telefon polohu neposkytl.'});
@@ -530,7 +558,8 @@ const mark=t=>KCT[[...t.id].reduce((a,c)=>a+c.charCodeAt(0),0)%4];
 const past=t=>t.status==='done'||(!!t.to&&t.to<today());
 function count(t){if(past(t))return 'za námi';if(!t.from)return 'bez termínu';const n=daysTo(t.from);return n>1?`za ${n} ${pl(n,'den','dny','dní')}`:n===1?'zítra':n===0?'dnes':'na cestě'}
 const term=t=>t.from?(t.to&&t.to!==t.from?`${dl(t.from)} až ${dl(t.to)}`:dl(t.from)):'';
-const sign=t=>`<a class="sign${past(t)?' back':''}" href="#vylet" data-act="open" data-id="${t.id}">${mk(mark(t))}<span class="sn"><b>${esc(t.name)}</b><small>${esc([t.place!==t.name?t.place:'',past(t)?dfull(t.from):term(t)].filter(Boolean).join(', '))}</small></span>${past(t)?'':`<span class="sd">${count(t)}</span>`}</a>`;
+let MENU='';
+const sign=t=>`<div class="sw${past(t)?' bk':''}"><a class="sign${past(t)?' back':''}" href="#vylet" data-act="open" data-id="${t.id}">${mk(mark(t))}<span class="sn"><b>${esc(t.name)}</b><small>${esc([t.place!==t.name?t.place:'',past(t)?dfull(t.from):term(t)].filter(Boolean).join(', '))}</small></span>${past(t)?'':`<span class="sd">${count(t)}</span>`}</a><button class="dots" data-act="menu" data-id="${t.id}" aria-expanded="${MENU===t.id}" aria-label="Upravit nebo smazat ${esc(t.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button>${MENU===t.id?`<div class="row menu"><button data-act="edittrip" data-id="${t.id}">Upravit výlet</button><button class="del" data-act="deltrip" data-id="${t.id}">Smazat výlet</button></div>`:''}</div>`;
 const vigAlerts=()=>S.vig.filter(v=>{const n=daysTo(v.to);return n>=-1&&n<=3}).map(v=>`<div class="alert r">Dálniční známka ${esc(CN[v.country]||v.country)} ${daysTo(v.to)<0?'už neplatí':daysTo(v.to)===0?'končí dnes':'končí '+dfull(v.to)}.</div>`).join('');
 const RIDGE='<svg class="mt" viewBox="0 0 400 92" preserveAspectRatio="none" aria-hidden="true"><path d="M0 92V52l44-26 30 20 52-40 44 34 34-16 54 36 42-24 44 26 56-32v62z" fill="#24503f"/><path d="M0 92V70l62-20 52 22 66-30 62 28 54-16 50 20 54-14v32z" fill="#34695a"/><path d="M0 92v-8l90-10 90 8 110-14 110 14v10z" fill="var(--bg)"/></svg>';
 const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
@@ -598,15 +627,21 @@ function vBaleni(t){const items=t.items,n=items.length,d=items.filter(i=>i.packe
  if(st==='pick')return `<div class="wrap">${steps}${finder('Hledat nebo přidat věc')}
  ${PCAT?'':`<details class="more" data-open="tpl"${OPEN.has('tpl')?' open':''}><summary>Začít hotovým seznamem</summary><div class="in chips">${TPLB.map(([x],i)=>`<button class="chip" data-act="tpl" data-id="b${i}">${x}</button>`).join('')}${S.tpl.map(x=>`<span class="row" style="gap:0"><button class="chip" data-act="tpl" data-id="${x.id}">${esc(x.name)}</button><button class="x" data-act="tpldel" data-id="${x.id}" aria-label="Smazat seznam ${esc(x.name)}">×</button></span>`).join('')}</div></details>`}
  ${groups(shown(),(c,a)=>`<section class="cg"><h3>${esc(c)}</h3><div class="chips">${a.map(i=>`<button class="chip pk${have.has(low(i.name))?' on':''}" data-act="pick" data-id="${i.id}" data-n="${esc(low(i.name))}" aria-pressed="${have.has(low(i.name))}">${esc(i.name)}</button>`).join('')}</div></section>`)}
+ <a class="lk" href="#katalog" style="margin-top:16px">Upravit věci a kategorie</a>
  <button class="pri stick" data-act="step" data-id="pack" id="gopack">Jdu balit, vybráno ${n}</button></div>`;
  return `<div class="wrap">${steps}<div class="row"><b class="big2">${n&&d===n?'Všechno je sbaleno':`Sbaleno ${d} z ${n}`}</b></div><div class="prog" style="margin:10px 0 16px"><i style="width:${n?d/n*100:0}%"></i></div>
  <form id="addf"><input id="addn" placeholder="Přidat další věc" aria-label="Přidat další věc" autocomplete="off"><select id="addc" aria-label="Kategorie"><option value="">Kategorie podle názvu</option>${catOpts('')}</select><button class="pri">Přidat</button></form>
- ${n?groups(items,(c,a)=>`<section class="cg"><h3>${esc(c)}<span>${a.filter(i=>i.packed).length} z ${a.length}</span></h3>${a.map(i=>`<div class="it${i.packed?' done':''}"><label><input type="checkbox" data-item="${i.id}" data-ik="packed"${i.packed?' checked':''}><span>${esc(i.name)}</span></label><input class="q" type="number" min="1" inputmode="numeric" data-item="${i.id}" data-ik="qty" value="${esc(i.qty||1)}" aria-label="Počet, ${esc(i.name)}"><button class="x" data-act="delitem" data-id="${i.id}" aria-label="Odebrat ${esc(i.name)}">×</button></div>`).join('')}</section>`)+
- `<div class="row" style="margin:20px 0">${d<n?'<button data-act="packall">Zaškrtnout vše</button>':''}${d?'<button data-act="unpack">Zrušit všechna zaškrtnutí</button>':''}</div>
+ ${n?groups(items,(c,a)=>`<section class="cg"><h3>${esc(c)}<span>${a.filter(i=>i.packed).length} z ${a.length}</span></h3>${a.map(i=>`<div class="it${i.packed?' done':''}"><label><input type="checkbox" data-item="${i.id}" data-ik="packed"${i.packed?' checked':''}><span>${esc(i.name)}</span></label><div class="qt"><button data-act="qty" data-id="${i.id}" data-d="-1" aria-label="Méně, ${esc(i.name)}"${(i.qty||1)<2?' disabled':''}>−</button><input class="q" type="number" min="1" inputmode="numeric" data-item="${i.id}" data-ik="qty" value="${esc(i.qty||1)}" aria-label="Počet kusů, ${esc(i.name)}"><button data-act="qty" data-id="${i.id}" data-d="1" aria-label="Více, ${esc(i.name)}">+</button></div><button class="x" data-act="delitem" data-id="${i.id}" aria-label="Odebrat ${esc(i.name)}">×</button></div>`).join('')}</section>`)+
+ `<div class="row" style="margin:20px 0">${d<n?'<button data-act="packall">Zaškrtnout vše</button>':''}${d?'<button data-act="unpack">Zrušit všechna zaškrtnutí</button>':''}<a class="lk" href="#katalog">Upravit věci a kategorie</a></div>
  <details class="more" data-open="tpls"${OPEN.has('tpls')?' open':''}><summary>Uložit seznam pro příště</summary><div class="in row"><input id="tplname" placeholder="${esc(t.name)}" aria-label="Název seznamu" style="flex:1 1 180px"><button data-act="tplsave">Uložit</button></div></details>`
  :'<p class="mut">Zatím tu nic není. Vyber věci z katalogu, nebo je sem rovnou napiš.</p><button class="pri wide" data-act="step" data-id="pick">Vybrat z katalogu</button>'}</div>`}
-function vKatalog(){const e=S.catalog.find(c=>c.id===EDIT);
- return `<div class="wrap"><h2>Katalog věcí</h2><p class="mut" style="margin-top:0">Všechno, co si na cesty bereš. Klepnutím věc přejmenuješ, přesuneš nebo smažeš.</p>${finder('Hledat nebo přidat věc')}
+/* podobné věci: stejné první podstatné slovo; skupiny jen z původního katalogu jsou různé věci schválně */
+function similar(){const g={};S.catalog.forEach(c=>{const w=low(c.name).split(/[^\p{L}\d]+/u).filter(x=>x.length>2);const h=plain(w.find(x=>!/[íýáé]$/.test(x))||w[0]||'').slice(0,5);if(h.length>2)(g[h]=g[h]||[]).push(c)});
+ return Object.entries(g).filter(([,a])=>a.length>1&&a.some(c=>!KNOWN[low(c.name)])&&!(S.simok||[]).includes(a.map(c=>c.id).sort().join()))}
+/* věc a splyne s věcí b v katalogu i ve všech seznamech */
+function mergeItem(a,b){[...S.trips,...S.tpl].forEach(x=>{x.items.forEach(i=>{if(low(i.name)===low(a.name)){i.name=b.name;i.cat=b.cat}});x.items=dedupe(x.items)});S.catalog=S.catalog.filter(c=>c!==a)}
+function vKatalog(){const e=S.catalog.find(c=>c.id===EDIT),sim=similar();
+ return `<div class="wrap"><h2>Katalog věcí</h2><p class="mut" style="margin-top:0">Všechno, co si na cesty bereš. Klepnutím věc přejmenuješ, přesuneš do jiné kategorie nebo smažeš. Změna platí i ve výletech.</p>${sim.length?`<details class="more" data-open="sim"${OPEN.has('sim')?' open':''}><summary>Podobné věci ke sloučení (${sim.length})</summary><div class="in"><p class="mut" style="margin-top:0">Klepni na název, který má zůstat. Ostatní se s ním sloučí.</p>${sim.map(([,a])=>`<div class="card"><div class="chips">${a.map(c=>`<button class="chip" data-act="simkeep" data-id="${c.id}" data-g="${a.map(x=>x.id).join()}">${esc(c.name)}</button>`).join('')}</div><button data-act="simok" data-id="${a.map(x=>x.id).sort().join()}" style="margin-top:10px">Nechat všechny</button></div>`).join('')}</div></details>`:''}${finder('Hledat nebo přidat věc')}
  ${groups(shown(),(c,a)=>`<section class="cg"><h3>${esc(c)}<span>${a.length}</span></h3><div class="chips">${a.map(i=>i===e?`<form id="cedit" class="newi" style="width:100%;margin:0"><div class="grid"><label class="f">Název<input name="name" value="${esc(i.name)}" required></label><label class="f">Kategorie<select name="cat">${catOpts(i.cat)}</select></label></div><div class="row" style="margin-top:10px"><button class="pri">Uložit</button><button type="button" data-act="cedit" data-id="">Zavřít</button><span class="sp"></span><button type="button" class="del" data-act="cdel" data-id="${i.id}">Smazat</button></div></form>`:`<button class="chip" data-act="cedit" data-id="${i.id}" data-n="${esc(low(i.name))}">${esc(i.name)}</button>`).join('')}</div></section>`)}
  <details class="more" style="margin-top:24px" data-open="cats"${OPEN.has('cats')?' open':''}><summary>Upravit kategorie</summary><div class="in"><p class="mut">Jedna kategorie na řádek. Pořadí platí i pro balení.</p><textarea id="catsta" rows="12" aria-label="Kategorie">${esc(S.cats.join('\n'))}</textarea><button data-act="savecats" style="margin-top:8px">Uložit kategorie</button></div></details></div>`}
 
@@ -614,7 +649,7 @@ function vKatalog(){const e=S.catalog.find(c=>c.id===EDIT);
 const RC=['#2a6fb5','#7b3fb0','#0f8f8f','#c2417a','#e08a00'];
 const mins=m=>m>=60?`${Math.floor(m/60)} h ${pad(Math.round(m%60))} min`:`${Math.round(m)} min`;
 let RES=null,MSG='';
-function vMapa(t){const src={gemini:'Gemini',local:'lokální AI',claude:'Claude',copy:'dotaz zkopíruješ do své AI'}[P.ai.prov];
+function vMapa(t){const src=aiName(P.ai.prov);
  return `<div class="wrap"><form id="mapq" class="row" style="margin:16px 0 10px;flex-wrap:nowrap"><input name="q" type="search" placeholder="Najít místo, chatu, vrchol" aria-label="Najít místo" enterkeyhint="search" autocomplete="off"><button class="pri">Hledat</button></form>
  <div class="res" id="mres" aria-live="polite">${RES?RES.map((r,i)=>`<button data-act="addres" data-id="${i}">+ ${esc(r.name)}<small>${esc(r.desc)}</small></button>`).join('')||'<p class="mut">Nic jsem nenašel. Zkus jiný název nebo přidej obec.</p>':''}${MSG?`<p class="mut">${esc(MSG)}</p>`:''}</div>
  <div id="mapslot"><span class="mut" style="place-self:center">Načítám mapu…</span></div><div class="row" style="margin-top:8px"><button data-act="here">Přidat, kde jsem</button><span class="mut" style="flex:1 1 180px">Místo přidáš i klepnutím do mapy.</span></div>
@@ -754,13 +789,15 @@ function vNast(){const a=P.ai;
  <h2>Záloha</h2><div class="card"><p class="mut" style="margin-top:0">Data jsou jen v tomhle telefonu. Zálohu dělej pravidelně, hlavně před smazáním aplikace.</p>
  <div class="row"><button class="pri" data-act="backupdrive">Zálohovat na Google Disk</button><button data-act="backup">Stáhnout zálohu</button><label class="lk" style="cursor:pointer">Načíst soubor (záloha nebo výlet)<input type="file" id="impin" hidden></label></div>
  <p class="mut">„Zálohovat na Google Disk“ otevře sdílení. Vyber v něm Disk (na iPhonu „Uložit do Souborů“ → Google Drive, nebo aplikaci Disk). Naposledy: ${P.lastBk?new Date(P.lastBk).toLocaleString('cs-CZ'):'zatím nikdy'}.</p></div>
- <h2>AI pomocník (zdarma)</h2><div class="card">
- <div class="seg" style="--dc:var(--deep);flex-wrap:wrap">${[['copy','Zkopírovat dotaz'],['gemini','Gemini'],['local','Lokální AI'],...(SAMPLE?[['claude','Claude']]:[])].map(([k,n])=>`<button data-act="aiprov" data-id="${k}" class="${a.prov===k?'on':''}">${n}</button>`).join('')}</div>
- ${a.prov==='copy'?'<p class="mut">Aplikace připraví dotaz, ty ho vložíš do PocketPal v iPhonu nebo do aplikace Gemini a odpověď vložíš zpět. Nic nenastavuješ a funguje i offline s lokálním modelem.</p>':''}
+ <h2>AI pomocník</h2><div class="card"><label class="f">Koho se ptát<select id="aiprov">${[['Bez klíče, zdarma',[['copy','AI v telefonu (Bionic, PocketPal…)'],...(SAMPLE?[['claude','Claude v náhledu']]:[])]],['Zdarma s limitem',[['gemini','Gemini'],['groq','Groq'],['openrouter','OpenRouter']]],['Placené podle použití',[['anthropic','Claude'],['openai','ChatGPT (OpenAI)'],['deepseek','DeepSeek']]],['Vlastní',[['local','Vlastní server nebo jiná služba']]]].map(([g,o])=>`<optgroup label="${g}">${o.map(([k,n])=>`<option value="${k}"${a.prov===k?' selected':''}>${n}</option>`).join('')}</optgroup>`).join('')}</select></label>
+ ${a.prov==='copy'?'<p class="mut">Pro AI, kterou máš v telefonu, třeba Bionic nebo PocketPal. Toulání připraví dotaz, ty ho pošleš nebo vložíš do té aplikace a odpověď vložíš zpět. Bez klíče. S modelem staženým v telefonu to jde i bez signálu.</p>':''}
+ ${AIS[a.prov]?`<p class="mut">${AIS[a.prov].i} Klíč si vytvoříš na <a href="${AIS[a.prov].w}" target="_blank" rel="noopener">${AIS[a.prov].w.replace('https://','')}</a>. Zůstává jen v tomto telefonu a do záloh se neukládá.</p>
+  <div class="grid"><label class="f">API klíč<input data-aik="keys" type="password" value="${esc(a.keys[a.prov]||'')}" autocomplete="off"></label><label class="f">Model<input data-aik="models" value="${esc(a.models[a.prov]||AIS[a.prov].m)}" placeholder="Načti modely" autocapitalize="off" autocorrect="off"></label></div>`:''}
  ${a.prov==='gemini'?`<p class="mut">Bezplatný klíč získáš na <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> (přihlášení Google účtem, bez platební karty). Klíč zůstává jen v tomto telefonu a nikam se nezálohuje.</p>
   <div class="grid"><label class="f">API klíč<input id="gkey" type="password" value="${esc(a.gkey)}" autocomplete="off"></label><label class="f">Model<input id="gmodel" value="${esc(a.gmodel)}"></label></div>`:''}
- ${a.prov==='local'?`<p class="mut">Pro AI na počítači s rozhraním kompatibilním s OpenAI (Ollama, LM Studio). Z aplikace na webu jde jen adresa <b>localhost</b>, tedy když Toulání otevřeš na tom samém počítači. V Ollamě nastav proměnnou OLLAMA_ORIGINS=*.</p>
-  <div class="grid"><label class="f">Adresa<input id="lurl" value="${esc(a.lurl)}" inputmode="url"></label><label class="f">Model<input id="lmodel" value="${esc(a.lmodel)}"></label></div>`:''}
+ ${a.prov==='local'?`<p class="mut">Jakákoli AI s rozhraním jako OpenAI: LM Studio nebo Ollama v počítači, server v telefonu, nebo jiná služba na internetu. Adresa musí začínat https, nebo být localhost na stejném zařízení, a server musí povolit volání z webu (v LM Studiu Enable CORS, v Ollamě OLLAMA_ORIGINS=*). Na iPhonu localhost většinou nejde.</p>
+  <div class="grid"><label class="f">Adresa<input id="lurl" value="${esc(a.lurl)}" inputmode="url"></label><label class="f">Model<input id="lmodel" value="${esc(a.lmodel)}"></label><label class="f">Klíč, pokud je potřeba<input id="lkey" type="password" value="${esc(a.lkey||'')}" autocomplete="off"></label></div>`:''}
+ ${AIS[a.prov]||a.prov==='local'?`<div class="row" style="margin-top:10px">${MODELS[a.prov]?`<label class="f" style="flex:1">Vyber model<select id="aipick"><option value="">${MODELS[a.prov].length?'Vyber ze seznamu':'Žádný model nenalezen'}</option>${MODELS[a.prov].map(m=>`<option>${esc(m)}</option>`).join('')}</select></label>`:'<button data-act="aimodels">Načíst modely</button>'}</div>`:''}
  ${a.prov!=='copy'?'<button data-act="aitest" style="margin-top:10px">Vyzkoušet</button><span class="mut" id="aitm" style="margin-left:8px"></span>':''}</div>
  <details class="fa" style="margin-top:20px" data-open="rates"${OPEN.has('rates')?' open':''}><summary>Kurzy měn</summary><div class="in"><p class="mut" style="margin-top:0">Kolik Kč stojí jednotka měny. Orientační, uprav podle aktuálního kurzu.</p><div class="grid">${CURS.filter(c=>c!=='CZK').map(c=>`<label class="f">${c}<input type="text" inputmode="decimal" data-rate="${c}" value="${esc(S.rates[c])}"></label>`).join('')}</div></div></details>
  <p class="mut">Data jsou jen v telefonu. Počasí Open-Meteo, mapa, místa a trasy © OpenStreetMap</p></div>`}
@@ -839,7 +876,10 @@ document.addEventListener('change',async e=>{const el=e.target,t=T(),d=el.datase
  if(el.id==='vigc'){VIGC=el.value;render();return}
  if(el.id==='mein'){const old=S.me;S.me=el.value.trim();S.trips.forEach(x=>{x.crew=(x.crew||[]).map(n=>n===old&&old?S.me:n);x.costs.forEach(c=>{if(c.payer===old&&old)c.payer=S.me})});touch();render();return}
  if(el.id==='hcin'){P.hc=el.checked;saveP();if(P.hc)document.documentElement.dataset.hc='1';else delete document.documentElement.dataset.hc;render();return}
- if(['gkey','gmodel','lurl','lmodel'].includes(el.id)){P.ai[el.id]=el.value.trim();saveP();return}
+ if(['gkey','gmodel','lurl','lmodel','lkey'].includes(el.id)){P.ai[el.id]=el.value.trim();if(el.id==='lurl')delete MODELS.local;saveP();return}
+ if(el.id==='aiprov'){P.ai.prov=el.value;saveP();render();return}
+ if(d.aik){P.ai[d.aik][P.ai.prov]=el.value.trim();saveP();return}
+ if(el.id==='aipick'){if(!el.value)return;if(P.ai.prov==='local')P.ai.lmodel=el.value;else P.ai.models[P.ai.prov]=el.value;saveP();render();return}
  if(d.rate){S.rates[d.rate]=num(el.value)||RATES0[d.rate];touch();render();return}
  if(el.id==='impin'&&el.files[0]){try{const msg=importData(JSON.parse(await el.files[0].text()));touch();toast(msg);location.hash='vylety';render()}catch(x){toast(x.message||'Soubor nejde načíst.')}return}
  if(el.id==='recin'){await addRecs([...el.files]);return}
@@ -857,7 +897,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
   Object.assign(x,{name,place,from,to,country:v('country')});if(FPOS)Object.assign(x,{lat:FPOS.lat,lon:FPOS.lon});setCrew(x,v('crew'));FPOS=null;WXT=0;WXERR='';MTRIP='';touch();location.hash='vylet';return}
  if(f.id==='findf'){const n=$('#findq').value.trim();if(!n)return;const ex=S.catalog.find(c=>low(c.name)===low(n)),c=ex||toCatalog(n,$('#newc').value);if(tab()==='baleni')toTrip(t,c);if(PCAT&&PCAT!==c.cat)PCAT='';touch();render();toast(ex?(tab()==='baleni'?`${c.name}: přidáno na seznam.`:`${c.name} už v katalogu je.`):`${c.name}: uloženo do kategorie ${c.cat}.`);focusOn('#findq');return}
  if(f.id==='addf'){const n=$('#addn').value.trim();if(!n)return;if(t.items.some(i=>low(i.name)===low(n))){toast('To už na seznamu je.');return}const c=toCatalog(n,$('#addc').value);toTrip(t,c);touch();render();toast(`${c.name}: přidáno do kategorie ${c.cat}.`);focusOn('#addn');return}
- if(f.id==='cedit'){const c=S.catalog.find(x=>x.id===EDIT),n=E.name.value.trim();if(!c||!n)return;if(S.catalog.some(x=>x!==c&&low(x.name)===low(n))){toast('Věc s tímhle názvem už v katalogu je.');return}
+ if(f.id==='cedit'){const c=S.catalog.find(x=>x.id===EDIT),n=E.name.value.trim();if(!c||!n)return;const dup=S.catalog.find(x=>x!==c&&plain(x.name)===plain(n));if(dup){if(!sure(e.submitter||f.querySelector('.pri'),`Sloučit s „${dup.name}“?`))return;dup.cat=E.cat.value;mergeItem(c,dup);[...S.trips,...S.tpl].forEach(x=>x.items.forEach(i=>{if(low(i.name)===low(dup.name))i.cat=dup.cat}));EDIT='';touch();render();toast('Sloučeno.');return}
   [...S.trips,...S.tpl].forEach(x=>x.items.forEach(i=>{if(low(i.name)===low(c.name)){i.name=n;i.cat=E.cat.value}}));c.name=n;c.cat=E.cat.value;EDIT='';touch();render();toast('Uloženo.');return}
  if(f.id==='mapq'){const q=E.q.value.trim();if(!q)return;const c=parseCo(q);RES=null;MSG='';if(c){MAP&&(MAP.setView([c.lat,c.lon],14,{animate:false}),askPoint(c.lat,c.lon));return}$('#mres').innerHTML='<p class="mut">Hledám…</p>';
   try{const ce=MAP&&MAP.getZoom()>8?MAP.getCenter():null;RES=await search(q,ce?{lat:ce.lat,lon:ce.lng}:t)}catch(x){MSG=x.msg||'Hledání se nepovedlo.'}if(tab()==='mapa'){render();const i=$('#mapq input');if(i)i.value=q}return}
@@ -886,6 +926,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  if(a==='here'){b.disabled=true;try{const p=await locate();if(MAP){MAP.setView([p.lat,p.lon],15,{animate:false});askPoint(p.lat,p.lon)}}catch(x){toast(x.msg)}b.disabled=false;return}
  if(a==='find'){const p=t.points.find(x=>x.id===id);b.disabled=true;try{const r=(await search(p.name,t))[0];if(!r)throw {msg:'Místo se nepodařilo najít.'};p.lat=r.lat;p.lon=r.lon;touch();if(tab()==='mapa')render()}catch(x){b.disabled=false;toast(x.msg||'Nepovedlo se.')}return}
  if(a==='addres'){const r=RES[+id];addPoint(t,r);RES=null;touch();render();if(MAP)MAP.setView([r.lat,r.lon],Math.max(MAP.getZoom(),13),{animate:false});toast(`${r.name}: přidáno.`);return}
+ if(a==='qty'){const i=t.items.find(x=>x.id===id);if(!i)return;i.qty=Math.max(1,(+i.qty||1)+ +b.dataset.d);const w=b.parentElement;w.querySelector('input').value=i.qty;w.querySelector('button').disabled=i.qty<2;touch();return}
  if(a==='delitem')t.items=t.items.filter(i=>i.id!==id);
  else if(a==='packall')t.items.forEach(i=>i.packed=true);
  else if(a==='unpack'){if(!sure(b,'Opravdu? Klepni znovu'))return;t.items.forEach(i=>i.packed=false)}
@@ -894,6 +935,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  else if(a==='tpldel'){if(!sure(b,'Smazat?'))return;S.tpl=S.tpl.filter(x=>x.id!==id)}
  else if(a==='cedit'){EDIT=id;render();return}
  else if(a==='cdel'){if(!sure(b,'Opravdu smazat?'))return;S.catalog=S.catalog.filter(x=>x.id!==id);EDIT=''}
+ else if(a==='simkeep'){if(!sure(b,`Nechat jen „${b.textContent}“?`))return;const k=S.catalog.find(c=>c.id===id);b.dataset.g.split(',').forEach(g=>{const c=S.catalog.find(x=>x.id===g);if(c&&c!==k)mergeItem(c,k)});toast('Sloučeno.')}
+ else if(a==='simok')S.simok=[...(S.simok||[]),id];
  else if(a==='savecats'){const c=[...new Set($('#catsta').value.split('\n').map(s=>s.trim()).filter(Boolean))];if(!c.length)return;
   const ren=c.length===S.cats.length?Object.fromEntries(S.cats.map((o,i)=>[o,c.includes(o)?o:S.cats.includes(c[i])?o:c[i]])):{},rest=c.includes('Ostatní')?'Ostatní':c[c.length-1];
   [S,...S.trips,...S.tpl].forEach(x=>(x===S?S.catalog:x.items).forEach(i=>{const n=ren[i.cat]||i.cat;i.cat=c.includes(n)?n:rest}));S.cats=c;PCAT='';toast('Kategorie uloženy.')}
@@ -902,7 +945,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  else if(a==='delvig'){S.vig=S.vig.filter(v=>v.id!==id);S.trips.forEach(x=>x.costs=x.costs.filter(c=>c.vig!==id))}
  else if(a==='ics'){const v=S.vig.find(x=>x.id===id);if(v)saveFile(`znamka-${v.country}-${v.to}.ics`,ics(v),'text/calendar',true);return}
  else if(a==='dup'){const n=JSON.parse(JSON.stringify(t));Object.assign(n,{id:uid(),name:t.name+' (znovu)',from:'',to:'',costs:[],diary:[],recs:[],chk:{}});n.items.forEach(i=>{i.packed=false;i.id=uid()});delete n.status;delete n.wx;S.trips.unshift(n);S.cur=n.id;STEP='';touch();location.hash='upravit';toast('Seznam věcí a místa jsou zkopírované. Doplň termín.');return}
- else if(a==='deltrip'){if(!sure(b,'Opravdu smazat? Klepni znovu'))return;S.trips=S.trips.filter(x=>x.id!==t.id);S.cur=(S.trips[0]||{}).id||'';touch();location.hash='vylety';return}
+ else if(a==='deltrip'){if(!sure(b,'Opravdu smazat? Klepni znovu'))return;const k=id||t.id;S.trips=S.trips.filter(x=>x.id!==k);if(S.cur===k){S.cur=(S.trips[0]||{}).id||'';STEP=''}MENU='';touch();toast('Výlet smazán.');if(tab()==='vylety')render();else location.hash='vylety';return}
+ else if(a==='menu'){MENU=MENU===id?'':id;render();focusOn(`.dots[data-id="${id}"]`);return}
+ else if(a==='edittrip'){S.cur=id;STEP='';EDITD='';RES=null;MSG='';WXT=0;MENU='';touch();location.hash='upravit';return}
  else if(a==='delpt')t.points=t.points.filter(p=>p.id!==id);
  else if(a==='delrt')t.routes=t.routes.filter(p=>p.id!==id);
  else if(a==='takekm')t.km=Math.round(carKm(t));
@@ -912,6 +957,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  else if(a==='ai'){aiTips(t,b,false);return}
  else if(a==='aipos'){aiTips(t,b,true);return}
  else if(a==='copyq'){copyText(PASTE?PASTE.prompt:'');return}
+ else if(a==='shareq'){try{await navigator.share({text:PASTE?PASTE.prompt:''})}catch(x){if(x.name!=='AbortError')toast('Sdílení nejde, dotaz zkopíruj.')}return}
+ else if(a==='pastein'){try{$('#pa').value=await navigator.clipboard.readText()}catch(x){toast('Podrž prst v poli a zvol Vložit.')}return}
  else if(a==='pasteok'){const v=$('#pa').value.trim();if(!v||!PASTE)return;const p=PASTE;PASTE=null;p.res(v);return}
  else if(a==='pastex'){const p=PASTE;PASTE=null;p&&p.rej({msg:'Zrušeno.'});render();return}
  else if(a==='locate'){b.textContent='Zjišťuji…';try{await locate()}catch(x){toast(x.msg)}render();return}
@@ -923,14 +970,17 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  else if(a==='shareapp'){shareText('Toulání','Toulání, parťák na výlety autem do hor. Funguje i bez signálu.',APPURL);return}
  else if(a==='copyapp'){copyText(APPURL);return}
  else if(a==='install'){if(INSTALL){const p=INSTALL;INSTALL=null;try{await p.prompt()}catch(e){}}render();return}
- else if(a==='aiprov'){P.ai.prov=id;saveP();render();return}
+ else if(a==='aimodels'){const k=P.ai.prov,m=$('#aitm');b.disabled=true;m.textContent='Načítám…';try{MODELS[k]=await loadModels(k);if(tab()==='nastaveni'){render();$('#aipick')?.focus()}}catch(x){b.disabled=false;m.textContent=x.msg||'Modely se nepodařilo načíst.'}return}
  else if(a==='aitest'){const m=$('#aitm');m.textContent='Zkouším…';try{const r=await ai('Odpověz jedním slovem: Ahoj');m.textContent='Funguje: '+r.trim().slice(0,40)}catch(x){m.textContent=x.msg||'Nefunguje.'}PASTE=null;return}
  else return;
  touch();render()});
-window.addEventListener('hashchange',()=>{AUTOADD='';ADDC=false;EDIT='';PCAT='';render();scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{AUTOADD='';ADDC=false;EDIT='';PCAT='';MENU='';render();scrollTo(0,0)});
 /* samokontrola převodu starých dat, běží jen při vývoji */
 if(location.hostname==='127.0.0.1'){const m=migrate({v:2,cats:[...OLDCATS,'Kolo'],trips:[{id:'a',name:'Test',from:'2026-05-01',to:'2026-05-02',items:[{id:'i',name:'Ešus',cat:'Kuchyně a jídlo'},{id:'j',name:'Pumpička',cat:'Kolo'}],days:{'2026-05-01':{plan:'Sněžka',stops:[{name:'Pec',lat:50.69,lon:15.73,km:''}]}}},{id:'b',name:'Nový výlet'}]}),x=m.trips[0];
  console.assert(m.trips.length===1&&x.items[0].cat==='Vaření'&&m.cats.includes('Kolo')&&m.catalog.some(c=>c.name==='Pumpička')&&x.points[0].lat===50.69&&/Sněžka/.test(x.notes)&&!x.days&&JSON.stringify(migrate(JSON.parse(JSON.stringify(m))))===JSON.stringify(m),'migrace v2 → v3',m)}
+if(location.hostname==='127.0.0.1'){const m=migrate({v:3,cats:CATS.slice(),catalog:[{id:'a',name:'Powerbanka',cat:'Elektronika'},{id:'b',name:'Powerbanka a kabel',cat:'Elektronika'},{id:'c',name:'powerbanka ',cat:'Elektronika'}],trips:[{id:'t',name:'T',items:[{id:'i',name:'Powerbanka a kabel',cat:'Elektronika',qty:2,packed:true},{id:'j',name:'Powerbanka',cat:'Elektronika',qty:1,packed:false}]}]});
+ console.assert(m.catalog.map(c=>c.name).join()==='Powerbanka,Kabely'&&m.trips[0].items.map(i=>i.name+i.qty+i.packed).join()==='Powerbanka2false,Kabely2true','zdvojené věci',m);
+ console.assert(/za den/.test(gemLimit({error:{details:[{violations:[{quotaId:'GenerateRequestsPerDayPerProjectPerModel-FreeTier',quotaValue:'20'}]}]}}))&&/není v bezplatné/.test(gemLimit({error:{message:'x, limit: 0, model'}})),'limit Gemini')}
 render();handleShared();
 }
 </script>

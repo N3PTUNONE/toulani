@@ -19,11 +19,11 @@ Adresa: https://n3ptunone.github.io/toulani/
 Aplikace pak funguje i **bez signálu**. Internet potřebuje jen počasí, mapa, hledání míst, trasy a AI.
 
 ## Jak se používá
-1. **Výlety → Nový výlet**: cíl, termín, kdo jede. Každý výlet má vlastní balení, místa, deník i útraty.
-2. **Balení**: v kroku *Vybrat věci* klepni v katalogu na to, co potřebuješ. Novou věc napiš do hledání, zvol kategorii a zůstane uložená i pro příště. V kroku *Zabalit* odškrtávej a kdykoli něco přidej.
+1. **Výlety → Nový výlet**: cíl, termín, kdo jede. Upravit nebo smazat výlet jde přes tři tečky na směrovce. Každý výlet má vlastní balení, místa, deník i útraty.
+2. **Balení**: v kroku *Vybrat věci* klepni v katalogu na to, co potřebuješ. Novou věc napiš do hledání, zvol kategorii a zůstane uložená i pro příště. V kroku *Zabalit* odškrtávej, tlačítky − a + nastav počet kusů a kdykoli něco přidej.
 3. **Mapa**: místo najdi v hledání, klepni do mapy nebo přidej svou polohu. Trasa se spočítá autem i pěšky.
 4. **Deník**: večer hvězdičky, pár vět a místa, kde se ti líbilo.
-5. **Katalog**: přejmenování, přesun a mazání věcí, úprava kategorií. **Rádce**: tipy a postupy. **Nouze**: tísňová čísla a první pomoc.
+5. **Katalog**: přejmenování, přesun, sloučení a mazání věcí, úprava kategorií. **Rádce**: tipy a postupy. **Nouze**: tísňová čísla a první pomoc.
 
 ## Sdílení (Nastavení → Sdílet a nainstalovat)
 - **QR kód a odkaz** na aplikaci pro parťáky. Každý má v aplikaci jen svoje data.
@@ -36,11 +36,14 @@ Aplikace pak funguje i **bez signálu**. Internet potřebuje jen počasí, mapa,
 - Obnovení: **Nastavení → Načíst soubor** a vyber zálohu. Výlety se sloučí, nic se nesmaže.
 - Pokud aplikaci smažeš z plochy, smažou se i data. Předtím si udělej zálohu.
 
-## 4. AI pomocník zdarma (tipy na okolí)
-V **Nastavení → AI pomocník** si vyber jednu možnost:
-- **Zkopírovat dotaz**: aplikace připraví dotaz, ty ho vložíš do **PocketPal** (lokální AI v iPhonu) nebo do Gemini a odpověď vložíš zpět. Nemusíš nic nastavovat.
-- **Gemini**: bezplatný klíč získáš na https://aistudio.google.com/apikey (přihlásíš se Google účtem, platební karta není potřeba). Klíč zůstává jen v telefonu a do záloh se neukládá. Model `gemini-flash-latest` jde vždy na nejnovější rychlý model. Bezplatná verze má denní limit dotazů.
-- **Lokální AI**: Ollama nebo LM Studio na počítači. Ze stránky na https jde použít jen adresa `http://localhost:...`, tedy když Toulání otevřeš přímo na tom počítači. V Ollamě nastav proměnnou prostředí `OLLAMA_ORIGINS=*`.
+## 4. AI pomocník (tipy na okolí)
+V **Nastavení → AI pomocník** si vyber, koho se ptát:
+- **AI v telefonu (Bionic, PocketPal…)**: Toulání připraví dotaz, ty ho pošleš nebo vložíš do své AI a odpověď vložíš zpět. Bez klíče.
+- **Zdarma s limitem**: Gemini (https://aistudio.google.com/apikey), Groq (https://console.groq.com/keys), OpenRouter (https://openrouter.ai/settings/keys, modely s koncovkou `:free`).
+- **Placené podle použití**: Claude, ChatGPT (OpenAI), DeepSeek. Předplatné aplikací Claude nebo ChatGPT se na klíč nevztahuje.
+- **Vlastní server nebo jiná služba**: cokoli s rozhraním jako OpenAI. Adresa https, nebo localhost na stejném zařízení, a povolené volání z webu (CORS).
+
+Vlož klíč, klepni na **Načíst modely**, vyber model a dej **Vyzkoušet**. Klíče zůstávají jen v telefonu a do záloh se neukládají.
 
 ## 5. Aktualizace
 Upravený `index.html` nahraj na GitHub stejně jako v kroku 3. Pokud sw.js měníš, zvyš v něm číslo verze (`toulani-v2` na `toulani-v3`). Telefon si novou verzi stáhne při dalším spuštění s internetem.
