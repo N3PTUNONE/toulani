@@ -1,7 +1,8 @@
 ﻿// Toulání – offline: aplikace se uloží do telefonu, počasí a mapy jdou z internetu.
-const V = 'toulani-v4';
+const V = 'toulani-v5';
 const SHARE = 'toulani-share';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './vendor/qrcode.mjs'];
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './vendor/qrcode.mjs', './vendor/leaflet/leaflet.js', './vendor/leaflet/leaflet.css', './vendor/leaflet/images/layers.png', './vendor/leaflet/images/layers-2x.png',
+  ...['kpr.jpg', 'kpr2.png', 'poloha.jpg', 'krev.jpg', 'kotnik.png', 'puchyr.png', 'zima.jpg', 'uzeh.jpg', 'klis.jpg', 'klis2.png', 'zmije.jpg', 'signal.jpg', 'kolo.jpg'].map(f => './img/' + f)];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V && x !== SHARE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
