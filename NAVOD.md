@@ -19,13 +19,14 @@ Adresa: https://n3ptunone.github.io/toulani/
 Aplikace pak funguje i **bez signálu**. Internet potřebuje jen počasí, mapa, hledání míst, trasy a AI.
 
 ## Jak se používá
-1. **Výlety → Nový výlet**: cíl, termín, kdo jede. Upravit nebo smazat výlet jde přes tři tečky na směrovce. Každý výlet má vlastní balení, místa, deník i útraty.
+1. **Výlety → Nový výlet**: cíl, termín, čím se jede a kdo jede. Podle dopravy (auto, vlak, autobus, letadlo, jde i víc najednou) se ukáže jen to, co potřebuješ: *Auto a známky*, nebo *Jízdenky a spoje*. Změníš ji v úpravě výletu. Upravit nebo smazat výlet jde přes tři tečky na směrovce. Každý výlet má vlastní balení, místa, deník i útraty.
 2. **Balení**: v kroku *Vybrat věci* klepni v katalogu na to, co potřebuješ. Novou věc napiš do hledání, zvol kategorii a zůstane uložená i pro příště. V kroku *Zabalit* odškrtávej, tlačítky − a + nastav počet kusů a kdykoli něco přidej.
 3. **Mapa**: místo najdi v hledání, klepni do mapy nebo přidej svou polohu. Trasa se spočítá autem i pěšky.
    U místa i trasy vyber den, nebo použij ve výletu *Přidat z mapy*.
    **Dnes**: v termínu výletu se na úvodu ukáže, kam se dnes jde, délka tras, počasí v místech, program a připomínky. Dny naplánuješ dopředu v Přehledu výletu.
    **Nezapomeň**: vlastní připomínky, den a čas jsou nepovinné. Aplikace sama nezazvoní, když je zavřená, proto je tlačítko *Do kalendáře*.
-4. **Deník**: večer hvězdičky, pár vět a místa, kde se ti líbilo.
+4. **Deník**: večer hvězdičky, pár vět a místa, kde se ti líbilo. Zápis jde poslat tlačítkem *Poslat*.
+   **Útraty**: výdaje, vyrovnání a nepovinný rozpočet. Před odjezdem úvod ukazuje, co zbývá, po návratu je v Přehledu souhrn výletu.
 5. **Katalog**: přejmenování, přesun, sloučení a mazání věcí, úprava kategorií. **Rádce**: tipy a postupy. **Nouze**: tísňová čísla a první pomoc.
 
 ## Sdílení (Nastavení → Sdílet a nainstalovat)
@@ -39,7 +40,11 @@ Aplikace pak funguje i **bez signálu**. Internet potřebuje jen počasí, mapa,
 - Obnovení: **Nastavení → Načíst soubor** a vyber zálohu. Výlety se sloučí, nic se nesmaže.
 - Pokud aplikaci smažeš z plochy, smažou se i data. Předtím si udělej zálohu.
 
-## 4. AI pomocník (tipy na okolí)
+## 4. AI pomocník
+Co umí: *Vyplnit jednou větou* (nový výlet), *Navrhnout den*, *Zkontrolovat seznam* (Balení), *Zeptej se k výletu*, *Sepsat z poznámek* (Deník), *Vyplnit z fotky účtenky* (Útraty) a tipy na okolí (Mapa). AI jen navrhuje, do výletu se to zapíše až po potvrzení. Účtenky z fotky nejdou přes AI v telefonu a model musí umět obrázky.
+
+AI dostane plán výletu, počasí, tvoje poznámky a počet lidí. Jména z políčka Kdo jede, kontakty a útraty se neposílají, ale to, co napíšeš do programu, poznámek nebo dotazu, ano.
+
 V **Nastavení → AI pomocník** si vyber, koho se ptát:
 - **AI v telefonu (Bionic, PocketPal…)**: Toulání připraví dotaz, ty ho pošleš nebo vložíš do své AI a odpověď vložíš zpět. Bez klíče.
 - **Zdarma s limitem**: Gemini (https://aistudio.google.com/apikey), Groq (https://console.groq.com/keys), OpenRouter (https://openrouter.ai/settings/keys, modely s koncovkou `:free`).
