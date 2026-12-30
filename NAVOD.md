@@ -22,6 +22,9 @@ Aplikace pak funguje i **bez signálu**. Internet potřebuje jen počasí, mapa,
 1. **Výlety → Nový výlet**: cíl, termín, kdo jede. Upravit nebo smazat výlet jde přes tři tečky na směrovce. Každý výlet má vlastní balení, místa, deník i útraty.
 2. **Balení**: v kroku *Vybrat věci* klepni v katalogu na to, co potřebuješ. Novou věc napiš do hledání, zvol kategorii a zůstane uložená i pro příště. V kroku *Zabalit* odškrtávej, tlačítky − a + nastav počet kusů a kdykoli něco přidej.
 3. **Mapa**: místo najdi v hledání, klepni do mapy nebo přidej svou polohu. Trasa se spočítá autem i pěšky.
+   U místa i trasy vyber den, nebo použij ve výletu *Přidat z mapy*.
+   **Dnes**: v termínu výletu se na úvodu ukáže, kam se dnes jde, délka tras, počasí v místech, program a připomínky. Dny naplánuješ dopředu v Přehledu výletu.
+   **Nezapomeň**: vlastní připomínky, den a čas jsou nepovinné. Aplikace sama nezazvoní, když je zavřená, proto je tlačítko *Do kalendáře*.
 4. **Deník**: večer hvězdičky, pár vět a místa, kde se ti líbilo.
 5. **Katalog**: přejmenování, přesun, sloučení a mazání věcí, úprava kategorií. **Rádce**: tipy a postupy. **Nouze**: tísňová čísla a první pomoc.
 

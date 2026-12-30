@@ -13,11 +13,12 @@ Czech-language PWA for car trips to the mountains. Owner speaks Czech: write all
 - State `S` (JSON) is stored in `localStorage['partak']` and in `<script id="st">` (claude.ai artifact saves). Never store secrets in `S`.
 - Device prefs `P` (`localStorage['toulani-prefs']`): high contrast, GPS position, AI settings incl. Gemini API key.
 - `S`: `{v:3, cats, catalog[{id,name,cat}], trips[], cur, me, tpl[], vig[], rates{}, emc}`; `trips` may be empty (`T()` returns `BLANK`). `migrate()` upgrades old data and imported files – keep it backward compatible; a self-check runs on 127.0.0.1.
-- Trip: `{id,name,place,country,lat,lon,from,to,people,crew[],items[],points[{name,lat,lon,note}],routes[{mode,from,to,km,min,pts}],recs[],diary[{date,text,rating,places[]}],costs[],notes,wx,chk{}}`. Past trips are derived from the date (`past()`).
+- Trip: `{id,name,place,country,lat,lon,from,to,people,crew[],items[],points[{name,lat,lon,note}],routes[{mode,from,to,km,min,pts}],recs[],diary[{date,text,rating,places[]}],costs[],notes,wx,chk{},plan{date:text},rem[{text,d,time,done}],pwx{at,by}}`; points, routes and recs may have `day`. Past trips are derived from the date (`past()`).
 - Cost: `{id,cat,name,amount,cur,payer,pay:'card'|'cash',date,liters?,vig?}`; amounts converted to CZK by `S.rates`.
 - Views: global `vVylety, vForm, vKatalog, vRadce, vNouze, vNast, vSdilet`; inside a trip `vVylet, vBaleni, vMapa, vDenik, vUtraty, vAuto` (`TRIPTABS`), routed by `location.hash`. `render()` rebuilds the page; the Leaflet element is kept and re-inserted. Events are delegated (`data-act` clicks, `data-*` change handlers).
 - AI: `ai(prompt)` → Gemini REST, Claude Messages API (`anthropic`), OpenAI-compatible services in `AIS` and a custom server (`local`), Claude in the artifact preview (`claude`), or "copy" mode (user passes the prompt to a phone app such as Bionic). Keys live in `P.ai.keys`, never in `S`.
 - Packing: `dedupe()`/`ALIAS` run once per data set (`S.dd`); `mergeItem()` merges catalogue items in all trips.
+- Day plan: `vDay()` on the home screen for the `active()` trip and in the overview; per-point forecast in `loadPwx()`. No push notifications (no server): reminders export to the calendar (`remIcs`).
 - Weather and town suggestions: Open-Meteo. Place search: Nominatim (max 1 request/s, no autocomplete – their policy). Routes: OSRM on routing.openstreetmap.de. Tiles: OSM, OpenTopoMap, waymarkedtrails. All free, no keys. Links to Mapy.cz via `mapy.com/fnc/v1`.
 - Track import: `parseGPX`, `parseTCX`, `parseFIT` (minimal binary FIT reader: record + session messages).
 
